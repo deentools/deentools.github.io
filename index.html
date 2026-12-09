@@ -23,7 +23,7 @@
 <body>
 <header class="site"><div class="row">
 <a class="brand" href="index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a>
-<div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div>
+<div class="lang-toggle"><select id="lang-select" aria-label="Language"><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="en">English</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fa">فارسی</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur" selected>اردو</option></select></div>
 </div></header>
 <main>
 <h1 data-i18n="site_name">دین ٹولز</h1>
@@ -55,19 +55,118 @@
 <footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
 <script>
 document.addEventListener('DOMContentLoaded', function(){
-addI18n({ur:{
-  how_home:"اوپر دیے گئے کسی بھی ٹول پر ٹیپ کریں، اپنی معلومات درج کریں اور نتیجہ فوراً دیکھیں۔ تمام ٹولز مفت ہیں اور موبائل پر بہترین کام کرتے ہیں۔",
-  faq1q:"کیا دین ٹولز مفت ہے؟", faq1a:"جی ہاں، دین ٹولز کے تمام ٹولز مکمل طور پر مفت ہیں۔",
-  faq2q:"کیا یہ ٹولز موبائل پر کام کرتے ہیں؟", faq2a:"جی ہاں، تمام ٹولز موبائل فون پر استعمال کے لیے بنائے گئے ہیں۔",
-  faq3q:"کیا مجھے اکاؤنٹ بنانا ہوگا؟", faq3a:"نہیں، کسی ٹول کے لیے اکاؤنٹ یا لاگ ان کی ضرورت نہیں۔",
-  faq4q:"نماز کے اوقات کہاں سے آتے ہیں؟", faq4a:"نماز کے اوقات Aladhan API سے حاصل کیے جاتے ہیں۔"
-},en:{
-  how_home:"Tap any tool above, enter your details and see the result instantly. All tools are free and work best on mobile.",
-  faq1q:"Is Deen Tools free?", faq1a:"Yes, all tools on Deen Tools are completely free.",
-  faq2q:"Do these tools work on mobile?", faq2a:"Yes, all tools are made for use on mobile phones.",
-  faq3q:"Do I need an account?", faq3a:"No, no tool needs an account or login.",
-  faq4q:"Where do prayer times come from?", faq4a:"Prayer times come from the Aladhan API."
-}});
+addI18n({
+ "ar": {
+  "how_home": "انقر على أي أداة أعلاه، أدخل بياناتك وستظهر النتيجة فورًا. جميع الأدوات مجانية وتعمل بشكل أفضل على الجوال.",
+  "faq1q": "هل أدوات الدين مجانية؟",
+  "faq1a": "نعم، جميع الأدوات في أدوات الدين مجانية تمامًا.",
+  "faq2q": "هل تعمل هذه الأدوات على الجوال؟",
+  "faq2a": "نعم، جميع الأدوات مصممة للاستخدام على الهواتف المحمولة.",
+  "faq3q": "هل أحتاج إلى حساب؟",
+  "faq3a": "لا، لا تحتاج أي أداة إلى حساب أو تسجيل دخول.",
+  "faq4q": "من أين تأتي أوقات الصلاة؟",
+  "faq4a": "أوقات الصلاة تأتي من Aladhan API."
+ },
+ "bn": {
+  "how_home": "উপরের যেকোনো টুলে ট্যাপ করুন, আপনার তথ্য লিখুন এবং ফলাফল সঙ্গে সঙ্গে দেখুন। সব টুল বিনামূল্যে এবং মোবাইলে সবচেয়ে ভালো কাজ করে।",
+  "faq1q": "Deen Tools কি বিনামূল্যে?",
+  "faq1a": "হ্যাঁ, Deen Tools-এর সব টুল সম্পূর্ণ বিনামূল্যে।",
+  "faq2q": "এই টুলগুলো কি মোবাইলে কাজ করে?",
+  "faq2a": "হ্যাঁ, সব টুল মোবাইল ফোনে ব্যবহারের জন্য তৈরি।",
+  "faq3q": "আমাকে কি অ্যাকাউন্ট খুলতে হবে?",
+  "faq3a": "না, কোনো টুলের জন্য অ্যাকাউন্ট বা লগইনের প্রয়োজন নেই।",
+  "faq4q": "নামাজের সময় কোথা থেকে আসে?",
+  "faq4a": "নামাজের সময় Aladhan API থেকে নেওয়া হয়।"
+ },
+ "en": {
+  "how_home": "Tap any tool above, enter your details and see the result instantly. All tools are free and work best on mobile.",
+  "faq1q": "Is Deen Tools free?",
+  "faq1a": "Yes, all tools on Deen Tools are completely free.",
+  "faq2q": "Do these tools work on mobile?",
+  "faq2a": "Yes, all tools are made for use on mobile phones.",
+  "faq3q": "Do I need an account?",
+  "faq3a": "No, no tool needs an account or login.",
+  "faq4q": "Where do prayer times come from?",
+  "faq4a": "Prayer times come from the Aladhan API."
+ },
+ "es": {
+  "how_home": "Toca cualquier herramienta de arriba, introduce tus datos y ve el resultado al instante. Todas las herramientas son gratuitas y funcionan mejor en el móvil.",
+  "faq1q": "¿Deen Tools es gratis?",
+  "faq1a": "Sí, todas las herramientas de Deen Tools son totalmente gratuitas.",
+  "faq2q": "¿Estas herramientas funcionan en el móvil?",
+  "faq2a": "Sí, todas las herramientas están hechas para usarse en el teléfono móvil.",
+  "faq3q": "¿Necesito crear una cuenta?",
+  "faq3a": "No, ninguna herramienta necesita cuenta ni inicio de sesión.",
+  "faq4q": "¿De dónde vienen los horarios de oración?",
+  "faq4a": "Los horarios de oración vienen de la API de Aladhan."
+ },
+ "fa": {
+  "how_home": "روی هر ابزاری در بالا بزنید، اطلاعات خود را وارد کنید و نتیجه را فوراً ببینید. همهٔ ابزارها رایگان‌اند و روی موبایل بهتر کار می‌کنند.",
+  "faq1q": "آیا ابزارهای دین رایگان است؟",
+  "faq1a": "بله، همهٔ ابزارهای ابزارهای دین کاملاً رایگان‌اند.",
+  "faq2q": "آیا این ابزارها روی موبایل کار می‌کنند؟",
+  "faq2a": "بله، همهٔ ابزارها برای استفاده روی تلفن همراه ساخته شده‌اند.",
+  "faq3q": "آیا به حساب کاربری نیاز دارم؟",
+  "faq3a": "خیر، هیچ ابزاری به حساب کاربری یا ورود نیاز ندارد.",
+  "faq4q": "اوقات نماز از کجا می‌آیند؟",
+  "faq4a": "اوقات نماز از Aladhan API می‌آیند."
+ },
+ "fr": {
+  "how_home": "Touchez un outil ci-dessus, saisissez vos informations et voyez le résultat instantanément. Tous les outils sont gratuits et fonctionnent mieux sur mobile.",
+  "faq1q": "Deen Tools est-il gratuit ?",
+  "faq1a": "Oui, tous les outils de Deen Tools sont entièrement gratuits.",
+  "faq2q": "Ces outils fonctionnent-ils sur mobile ?",
+  "faq2a": "Oui, tous les outils sont conçus pour être utilisés sur téléphone mobile.",
+  "faq3q": "Dois-je créer un compte ?",
+  "faq3a": "Non, aucun outil ne nécessite de compte ni de connexion.",
+  "faq4q": "D'où viennent les heures de prière ?",
+  "faq4a": "Les heures de prière proviennent de l'API Aladhan."
+ },
+ "id": {
+  "how_home": "Ketuk salah satu peralatan di atas, masukkan detail Anda dan lihat hasilnya seketika. Semua peralatan gratis dan paling baik digunakan di ponsel.",
+  "faq1q": "Apakah Deen Tools gratis?",
+  "faq1a": "Ya, semua peralatan di Deen Tools sepenuhnya gratis.",
+  "faq2q": "Apakah peralatan ini berfungsi di ponsel?",
+  "faq2a": "Ya, semua peralatan dibuat untuk digunakan di ponsel.",
+  "faq3q": "Apakah saya perlu membuat akun?",
+  "faq3a": "Tidak, tidak ada peralatan yang membutuhkan akun atau login.",
+  "faq4q": "Dari mana waktu salat berasal?",
+  "faq4a": "Waktu salat berasal dari Aladhan API."
+ },
+ "ms": {
+  "how_home": "Ketik mana-mana alatan di atas, masukkan maklumat anda dan lihat hasilnya serta-merta. Semua alatan adalah percuma dan berfungsi paling baik pada telefon bimbit.",
+  "faq1q": "Adakah Deen Tools percuma?",
+  "faq1a": "Ya, semua alatan di Deen Tools adalah percuma sepenuhnya.",
+  "faq2q": "Adakah alatan ini berfungsi pada telefon bimbit?",
+  "faq2a": "Ya, semua alatan dibuat untuk digunakan pada telefon bimbit.",
+  "faq3q": "Adakah saya perlu membuat akaun?",
+  "faq3a": "Tidak, tiada alatan yang memerlukan akaun atau log masuk.",
+  "faq4q": "Dari manakah waktu solat diperoleh?",
+  "faq4a": "Waktu solat diperoleh daripada Aladhan API."
+ },
+ "tr": {
+  "how_home": "Yukarıdaki araçlardan birine dokunun, bilgilerinizi girin ve sonucu anında görün. Tüm araçlar ücretsizdir ve mobilde en iyi şekilde çalışır.",
+  "faq1q": "Deen Tools ücretsiz mi?",
+  "faq1a": "Evet, Deen Tools üzerindeki tüm araçlar tamamen ücretsizdir.",
+  "faq2q": "Bu araçlar mobilde çalışıyor mu?",
+  "faq2a": "Evet, tüm araçlar cep telefonunda kullanılmak üzere yapılmıştır.",
+  "faq3q": "Hesap oluşturmam gerekiyor mu?",
+  "faq3a": "Hayır, hiçbir araç hesap veya giriş gerektirmez.",
+  "faq4q": "Namaz vakitleri nereden geliyor?",
+  "faq4a": "Namaz vakitleri Aladhan API'den alınmaktadır."
+ },
+ "ur": {
+  "how_home": "اوپر دیے گئے کسی بھی ٹول پر ٹیپ کریں، اپنی معلومات درج کریں اور نتیجہ فوراً دیکھیں۔ تمام ٹولز مفت ہیں اور موبائل پر بہترین کام کرتے ہیں۔",
+  "faq1q": "کیا دین ٹولز مفت ہے؟",
+  "faq1a": "جی ہاں، دین ٹولز کے تمام ٹولز مکمل طور پر مفت ہیں۔",
+  "faq2q": "کیا یہ ٹولز موبائل پر کام کرتے ہیں؟",
+  "faq2a": "جی ہاں، تمام ٹولز موبائل فون پر استعمال کے لیے بنائے گئے ہیں۔",
+  "faq3q": "کیا مجھے اکاؤنٹ بنانا ہوگا؟",
+  "faq3a": "نہیں، کسی ٹول کے لیے اکاؤنٹ یا لاگ ان کی ضرورت نہیں۔",
+  "faq4q": "نماز کے اوقات کہاں سے آتے ہیں؟",
+  "faq4a": "نماز کے اوقات Aladhan API سے حاصل کیے جاتے ہیں۔"
+ }
+});
 applyLang(localStorage.getItem('deen-lang') || 'ur');
 });
 </script>
