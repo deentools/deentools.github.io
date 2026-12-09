@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زکوٰۃ کیلکولیٹر | Zakat Calculator — دین ٹولز | Deen Tools</title>
+<meta name="description" content="اپنی زکوٰۃ 2.5٪ کے حساب سے نکالیں — نقدی، سونا، چاندی، کاروبار اور قرضوں کے ساتھ۔ نصاب سونے 87.48 گرام اور چاندی 612.36 گرام۔ Work out your zakat at 2.5% — cash, gold, silver, business assets and debts, with gold and silver nisab.">
+<link rel="canonical" href="https://deentools.github.io/tools/zakat.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/zakat.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"زکوٰۃ کی شرح کیا ہے؟","acceptedAnswer":{"@type":"Answer","text":"زکوٰۃ کی شرح کل قابلِ زکوٰۃ مال کا 2.5 فیصد ہے، جو نصاب سے زائد رقم پر نہیں بلکہ پورے مال پر لگتی ہے۔"}},
+{"@type":"Question","name":"نصاب کیا ہے؟","acceptedAnswer":{"@type":"Answer","text":"نصاب سونا 87.48 گرام یا چاندی 612.36 گرام ہے۔ زکوٰۃ اس وقت واجب ہوتی ہے جب کل مال چاندی کے نصاب (کم قیمت والے نصاب) کے برابر یا اس سے زیادہ ہو۔"}},
+{"@type":"Question","name":"کیا قرضے زکوٰۃ سے کم کیے جاتے ہیں؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، جو قرضے آپ پر واجب الادا ہیں وہ کل مال سے کم کیے جاتے ہیں، اور باقی رقم پر زکوٰۃ لگتی ہے۔"}},
+{"@type":"Question","name":"کیا سونے اور چاندی کی قیمت بدلتی ہے؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، سونے اور چاندی کی قیمتیں روز بدلتی ہیں۔ درست حساب کے لیے آج کی قیمت درج کریں — کیلکولیٹر میں قیمت تبدیل کی جا سکتی ہے۔"}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="t_zakat">زکوٰۃ کیلکولیٹر</h1>
+<p data-i18n="zakat_intro">اپنی زکوٰۃ 2.5٪ کے حساب سے نکالیں۔ تمام رقوم پاکستانی روپے (PKR) میں درج کریں۔</p>
+
+<div class="card">
+<label for="z-cash" data-i18n="z_cash">نقد رقم (PKR)</label>
+<input type="number" id="z-cash" min="0" step="any" placeholder="0">
+<label for="z-gold" data-i18n="z_gold">سونا (گرام)</label>
+<input type="number" id="z-gold" min="0" step="any" placeholder="0">
+<label for="z-silver" data-i18n="z_silver">چاندی (گرام)</label>
+<input type="number" id="z-silver" min="0" step="any" placeholder="0">
+<label for="z-business" data-i18n="z_business">کاروباری مال / اسٹاک کی قیمت (PKR)</label>
+<input type="number" id="z-business" min="0" step="any" placeholder="0">
+<label for="z-invest" data-i18n="z_invest">سرمایہ کاری (PKR)</label>
+<input type="number" id="z-invest" min="0" step="any" placeholder="0">
+<label for="z-lent" data-i18n="z_lent">دوسروں کو دیا ہوا قرض (PKR)</label>
+<input type="number" id="z-lent" min="0" step="any" placeholder="0">
+<label for="z-debts" data-i18n="z_debts">آپ پر واجب قرضے (PKR) — کل سے کم ہوں گے</label>
+<input type="number" id="z-debts" min="0" step="any" placeholder="0">
+<label for="z-gold-price" data-i18n="z_gold_price">سونے کی قیمت فی گرام (PKR) — آج کی قیمت چیک کریں</label>
+<input type="number" id="z-gold-price" min="0" step="any" value="30000">
+<label for="z-silver-price" data-i18n="z_silver_price">چاندی کی قیمت فی گرام (PKR) — آج کی قیمت چیک کریں</label>
+<input type="number" id="z-silver-price" min="0" step="any" value="1000">
+<div class="btn-row"><button class="btn" id="calc-zakat" data-i18n="calc_btn">زکوٰۃ نکالیں</button></div>
+<div class="result hidden" id="zakat-result"></div>
+</div>
+
+<div class="note"><p data-i18n="zakat_note">نصاب: سونا 87.48 گرام، چاندی 612.36 گرام۔ زکوٰۃ اس وقت واجب ہوتی ہے جب کل مال چاندی کے نصاب (کم قیمت والے نصاب) کے برابر یا اس سے زیادہ ہو۔ زکوٰۃ کل مال کا 2.5٪ ہے۔ سونے اور چاندی کی قیمتیں روز بدلتی ہیں — درست حساب کے لیے آج کی قیمت درج کریں۔</p></div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="zakat_how1">1۔ اپنی نقد رقم، سونا، چاندی، کاروباری مال، سرمایہ کاری اور دیا ہوا قرض درج کریں۔</p>
+<p data-i18n="zakat_how2">2۔ اپنے واجب قرضے درج کریں — یہ کل مال سے کم کیے جائیں گے۔</p>
+<p data-i18n="zakat_how3">3۔ سونے اور چاندی کی آج کی قیمت چیک کر کے درج کریں، پھر "زکوٰۃ نکالیں" پر ٹیپ کریں۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="zakat_faq1q">زکوٰۃ کی شرح کیا ہے؟</summary><p data-i18n="zakat_faq1a">زکوٰۃ کی شرح کل قابلِ زکوٰۃ مال کا 2.5 فیصد ہے، جو نصاب سے زائد رقم پر نہیں بلکہ پورے مال پر لگتی ہے۔</p></details>
+<details><summary data-i18n="zakat_faq2q">نصاب کیا ہے؟</summary><p data-i18n="zakat_faq2a">نصاب سونا 87.48 گرام یا چاندی 612.36 گرام ہے۔ زکوٰۃ اس وقت واجب ہوتی ہے جب کل مال چاندی کے نصاب (کم قیمت والے نصاب) کے برابر یا اس سے زیادہ ہو۔</p></details>
+<details><summary data-i18n="zakat_faq3q">کیا قرضے زکوٰۃ سے کم کیے جاتے ہیں؟</summary><p data-i18n="zakat_faq3a">جی ہاں، جو قرضے آپ پر واجب الادا ہیں وہ کل مال سے کم کیے جاتے ہیں، اور باقی رقم پر زکوٰۃ لگتی ہے۔</p></details>
+<details><summary data-i18n="zakat_faq4q">کیا سونے اور چاندی کی قیمت بدلتی ہے؟</summary><p data-i18n="zakat_faq4a">جی ہاں، سونے اور چاندی کی قیمتیں روز بدلتی ہیں۔ درست حساب کے لیے آج کی قیمت درج کریں — کیلکولیٹر میں قیمت تبدیل کی جا سکتی ہے۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+addI18n({ur:{
+  zakat_intro:"اپنی زکوٰۃ 2.5٪ کے حساب سے نکالیں۔ تمام رقوم پاکستانی روپے (PKR) میں درج کریں۔",
+  z_cash:"نقد رقم (PKR)", z_gold:"سونا (گرام)", z_silver:"چاندی (گرام)",
+  z_business:"کاروباری مال / اسٹاک کی قیمت (PKR)", z_invest:"سرمایہ کاری (PKR)",
+  z_lent:"دوسروں کو دیا ہوا قرض (PKR)", z_debts:"آپ پر واجب قرضے (PKR) — کل سے کم ہوں گے",
+  z_gold_price:"سونے کی قیمت فی گرام (PKR) — آج کی قیمت چیک کریں",
+  z_silver_price:"چاندی کی قیمت فی گرام (PKR) — آج کی قیمت چیک کریں",
+  calc_btn:"زکوٰۃ نکالیں",
+  r_cash:"نقد رقم", r_gold:"سونے کی قیمت", r_silver:"چاندی کی قیمت",
+  r_business:"کاروباری مال", r_invest:"سرمایہ کاری", r_lent:"دیا ہوا قرض", r_debts:"واجب قرضے (کم)",
+  r_total:"کل قابلِ زکوٰۃ مال", r_nisab:"نصاب کی حد",
+  r_nisab_silver:"چاندی کا نصاب", r_nisab_gold:"سونے کا نصاب",
+  due_yes:"زکوٰۃ واجب ہے۔", due_no:"زکوٰۃ واجب نہیں — آپ کا مال نصاب سے کم ہے۔",
+  r_zakat:"آپ کی زکوٰۃ (2.5٪)",
+  zakat_note:"نصاب: سونا 87.48 گرام، چاندی 612.36 گرام۔ زکوٰۃ اس وقت واجب ہوتی ہے جب کل مال چاندی کے نصاب (کم قیمت والے نصاب) کے برابر یا اس سے زیادہ ہو۔ زکوٰۃ کل مال کا 2.5٪ ہے۔ سونے اور چاندی کی قیمتیں روز بدلتی ہیں — درست حساب کے لیے آج کی قیمت درج کریں۔",
+  zakat_how1:"1۔ اپنی نقد رقم، سونا، چاندی، کاروباری مال، سرمایہ کاری اور دیا ہوا قرض درج کریں۔",
+  zakat_how2:"2۔ اپنے واجب قرضے درج کریں — یہ کل مال سے کم کیے جائیں گے۔",
+  zakat_how3:"3۔ سونے اور چاندی کی آج کی قیمت چیک کر کے درج کریں، پھر \"زکوٰۃ نکالیں\" پر ٹیپ کریں۔",
+  zakat_faq1q:"زکوٰۃ کی شرح کیا ہے؟",
+  zakat_faq1a:"زکوٰۃ کی شرح کل قابلِ زکوٰۃ مال کا 2.5 فیصد ہے، جو نصاب سے زائد رقم پر نہیں بلکہ پورے مال پر لگتی ہے۔",
+  zakat_faq2q:"نصاب کیا ہے؟",
+  zakat_faq2a:"نصاب سونا 87.48 گرام یا چاندی 612.36 گرام ہے۔ زکوٰۃ اس وقت واجب ہوتی ہے جب کل مال چاندی کے نصاب (کم قیمت والے نصاب) کے برابر یا اس سے زیادہ ہو۔",
+  zakat_faq3q:"کیا قرضے زکوٰۃ سے کم کیے جاتے ہیں؟",
+  zakat_faq3a:"جی ہاں، جو قرضے آپ پر واجب الادا ہیں وہ کل مال سے کم کیے جاتے ہیں، اور باقی رقم پر زکوٰۃ لگتی ہے۔",
+  zakat_faq4q:"کیا سونے اور چاندی کی قیمت بدلتی ہے؟",
+  zakat_faq4a:"جی ہاں، سونے اور چاندی کی قیمتیں روز بدلتی ہیں۔ درست حساب کے لیے آج کی قیمت درج کریں — کیلکولیٹر میں قیمت تبدیل کی جا سکتی ہے۔"
+},en:{
+  zakat_intro:"Work out your zakat at 2.5%. Enter all amounts in Pakistani Rupees (PKR).",
+  z_cash:"Cash on hand (PKR)", z_gold:"Gold (grams)", z_silver:"Silver (grams)",
+  z_business:"Business assets / stock value (PKR)", z_invest:"Investments (PKR)",
+  z_lent:"Money lent out (PKR)", z_debts:"Debts you owe (PKR) — subtracted from the total",
+  z_gold_price:"Gold price per gram (PKR) — check today's price",
+  z_silver_price:"Silver price per gram (PKR) — check today's price",
+  calc_btn:"Calculate Zakat",
+  r_cash:"Cash on hand", r_gold:"Gold value", r_silver:"Silver value",
+  r_business:"Business assets", r_invest:"Investments", r_lent:"Money lent out", r_debts:"Debts owed (minus)",
+  r_total:"Total zakatable wealth", r_nisab:"Nisab threshold used",
+  r_nisab_silver:"silver nisab", r_nisab_gold:"gold nisab",
+  due_yes:"Zakat is due.", due_no:"Zakat is not due — your wealth is below the nisab.",
+  r_zakat:"Your zakat (2.5%)",
+  zakat_note:"Nisab: gold 87.48 grams, silver 612.36 grams. Zakat is due when your total wealth is equal to or more than the silver nisab (the lower nisab). Zakat is 2.5% of your total wealth. Gold and silver prices change daily — enter today's price for an accurate calculation.",
+  zakat_how1:"1. Enter your cash, gold, silver, business assets, investments and money lent out.",
+  zakat_how2:"2. Enter the debts you owe — these are subtracted from the total.",
+  zakat_how3:"3. Check today's gold and silver prices, enter them, then tap \"Calculate Zakat\".",
+  zakat_faq1q:"What is the zakat rate?",
+  zakat_faq1a:"The zakat rate is 2.5% of your total zakatable wealth — not just the amount above the nisab, but the whole amount.",
+  zakat_faq2q:"What is the nisab?",
+  zakat_faq2a:"The nisab is 87.48 grams of gold or 612.36 grams of silver. Zakat is due when your total wealth is equal to or more than the silver nisab (the lower nisab).",
+  zakat_faq3q:"Are debts subtracted from zakat?",
+  zakat_faq3a:"Yes, debts you owe are subtracted from your total wealth, and zakat is calculated on what remains.",
+  zakat_faq4q:"Do gold and silver prices change?",
+  zakat_faq4a:"Yes, gold and silver prices change daily. Enter today's price for an accurate calculation — the price can be changed in the calculator."
+}});
+applyLang(localStorage.getItem('deen-lang') || 'ur');
+});
+</script>
+</body>
+</html>
