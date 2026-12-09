@@ -136,7 +136,7 @@ function calculateInheritance(estate, heirs){
 /* ---------- UI ---------- */
 function $(id){ return document.getElementById(id); }
 function t(key){
-  var lang = (document.documentElement.lang === 'en') ? 'en' : 'ur';
+  var lang = document.documentElement.lang || 'ur';
   var dict = (window.I18N && window.I18N[lang]) || {};
   return dict[key] || key;
 }
