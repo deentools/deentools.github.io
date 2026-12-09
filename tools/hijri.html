@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ہجری تاریخ کنورٹر | Hijri Date Converter — دین ٹولز | Deen Tools</title>
+<meta name="description" content="عیسوی تاریخ کو ہجری میں اور ہجری تاریخ کو عیسوی میں بدلیں۔ کوویتی (جدولی) اسلامی کیلنڈر۔ Convert Gregorian dates to Hijri and Hijri to Gregorian with the Kuwaiti tabular Islamic calendar.">
+<link rel="canonical" href="https://deentools.github.io/tools/hijri.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/hijri.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"ہجری تاریخ کنورٹر کیسے کام کرتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"آپ عیسوی تاریخ درج کریں اور ہجری تاریخ دیکھیں، یا ہجری تاریخ درج کریں اور عیسوی تاریخ معلوم کریں۔ یہ کوویتی (جدولی) اسلامی کیلنڈر استعمال کرتا ہے۔"}},
+{"@type":"Question","name":"کیا ہجری تاریخ چاند دیکھنے سے مختلف ہو سکتی ہے؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، یہ جدولی کیلنڈر ہے اور مقامی چاند دیکھنے سے ایک دن کا فرق ہو سکتا ہے۔ رمضان اور عید کی درست تاریخ کے لیے مقامی چاند دیکھنے کی خبر پر عمل کریں۔"}},
+{"@type":"Question","name":"کیا میں آج کی ہجری تاریخ دیکھ سکتا ہوں؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، صفحہ کھلتے ہی آج کی ہجری تاریخ اوپر دکھائی جاتی ہے۔"}},
+{"@type":"Question","name":"کیا یہ ٹول مفت ہے؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، یہ ٹول مکمل طور پر مفت ہے اور اس کے لیے کسی اکاؤنٹ کی ضرورت نہیں۔"}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="t_hijri">ہجری تاریخ کنورٹر</h1>
+<p data-i18n="hijri_intro">عیسوی تاریخ کو ہجری میں اور ہجری تاریخ کو عیسوی میں بدلیں۔</p>
+
+<div class="card">
+<p class="muted" data-i18n="today_label">آج کی تاریخ</p>
+<p class="big" id="today-hijri" style="font-size:1.3rem;font-weight:700;color:var(--green)">…</p>
+</div>
+
+<div class="card">
+<h3 data-i18n="g2h_title">عیسوی سے ہجری</h3>
+<label for="greg-date" data-i18n="g_date_label">عیسوی تاریخ</label>
+<input type="date" id="greg-date">
+<div class="btn-row"><button class="btn" id="convert-g2h" data-i18n="convert_btn">بدلیں</button></div>
+<p class="error hidden" id="g2h-error" data-i18n="g_error">براہ کرم درست تاریخ درج کریں۔</p>
+<div class="result hidden" id="g2h-result-wrap"><div id="g2h-result"></div></div>
+</div>
+
+<div class="card">
+<h3 data-i18n="h2g_title">ہجری سے عیسوی</h3>
+<label for="hijri-day" data-i18n="h_day_label">دن</label>
+<input type="number" id="hijri-day" min="1" max="30" placeholder="1">
+<label for="hijri-month" data-i18n="h_month_label">مہینہ</label>
+<select id="hijri-month">
+<option value="1">محرم — Muharram</option>
+<option value="2">صفر — Safar</option>
+<option value="3">ربیع الاول — Rabi al-Awwal</option>
+<option value="4">ربیع الثانی — Rabi al-Thani</option>
+<option value="5">جمادی الاولیٰ — Jumada al-Ula</option>
+<option value="6">جمادی الثانیہ — Jumada al-Akhirah</option>
+<option value="7">رجب — Rajab</option>
+<option value="8">شعبان — Shaban</option>
+<option value="9">رمضان — Ramadan</option>
+<option value="10">شوال — Shawwal</option>
+<option value="11">ذوالقعدہ — Dhul-Qadah</option>
+<option value="12">ذوالحجہ — Dhul-Hijjah</option>
+</select>
+<label for="hijri-year" data-i18n="h_year_label">سال (ہجری)</label>
+<input type="number" id="hijri-year" min="1" max="3000" placeholder="1447">
+<div class="btn-row"><button class="btn" id="convert-h2g" data-i18n="convert_btn">بدلیں</button></div>
+<p class="error hidden" id="h2g-error" data-i18n="h_error">براہ کرم درست ہجری تاریخ درج کریں۔</p>
+<div class="result hidden" id="h2g-result-wrap"><div id="h2g-result"></div></div>
+</div>
+
+<div class="note"><p data-i18n="hijri_note">نوٹ: یہ جدولی (کوویتی) کیلنڈر ہے۔ اس کی تاریخ مقامی چاند دیکھنے سے ایک دن مختلف ہو سکتی ہے۔ رمضان، عید اور دیگر اہم تاریخوں کے لیے اپنے علاقے کے چاند دیکھنے کی خبر پر عمل کریں۔</p></div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="hijri_how1">1۔ عیسوی تاریخ درج کریں اور "بدلیں" پر ٹیپ کریں — ہجری تاریخ فوراً نظر آئے گی۔</p>
+<p data-i18n="hijri_how2">2۔ ہجری تاریخ معلوم کرنے کے لیے دن، مہینہ اور سال درج کریں اور "بدلیں" پر ٹیپ کریں۔</p>
+<p data-i18n="hijri_how3">3۔ صفحہ کھلتے ہی آج کی ہجری تاریخ اوپر دکھائی جاتی ہے۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="hijri_faq1q">ہجری تاریخ کنورٹر کیسے کام کرتا ہے؟</summary><p data-i18n="hijri_faq1a">آپ عیسوی تاریخ درج کریں اور ہجری تاریخ دیکھیں، یا ہجری تاریخ درج کریں اور عیسوی تاریخ معلوم کریں۔ یہ کوویتی (جدولی) اسلامی کیلنڈر استعمال کرتا ہے۔</p></details>
+<details><summary data-i18n="hijri_faq2q">کیا ہجری تاریخ چاند دیکھنے سے مختلف ہو سکتی ہے؟</summary><p data-i18n="hijri_faq2a">جی ہاں، یہ جدولی کیلنڈر ہے اور مقامی چاند دیکھنے سے ایک دن کا فرق ہو سکتا ہے۔ رمضان اور عید کی درست تاریخ کے لیے مقامی چاند دیکھنے کی خبر پر عمل کریں۔</p></details>
+<details><summary data-i18n="hijri_faq3q">کیا میں آج کی ہجری تاریخ دیکھ سکتا ہوں؟</summary><p data-i18n="hijri_faq3a">جی ہاں، صفحہ کھلتے ہی آج کی ہجری تاریخ اوپر دکھائی جاتی ہے۔</p></details>
+<details><summary data-i18n="hijri_faq4q">کیا یہ ٹول مفت ہے؟</summary><p data-i18n="hijri_faq4a">جی ہاں، یہ ٹول مکمل طور پر مفت ہے اور اس کے لیے کسی اکاؤنٹ کی ضرورت نہیں۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+addI18n({ur:{
+  hijri_intro:"عیسوی تاریخ کو ہجری میں اور ہجری تاریخ کو عیسوی میں بدلیں۔",
+  today_label:"آج کی تاریخ",
+  g2h_title:"عیسوی سے ہجری", g_date_label:"عیسوی تاریخ",
+  h2g_title:"ہجری سے عیسوی", h_day_label:"دن", h_month_label:"مہینہ", h_year_label:"سال (ہجری)",
+  convert_btn:"بدلیں",
+  g_error:"براہ کرم درست تاریخ درج کریں۔",
+  h_error:"براہ کرم درست ہجری تاریخ درج کریں۔",
+  hijri_note:"نوٹ: یہ جدولی (کوویتی) کیلنڈر ہے۔ اس کی تاریخ مقامی چاند دیکھنے سے ایک دن مختلف ہو سکتی ہے۔ رمضان، عید اور دیگر اہم تاریخوں کے لیے اپنے علاقے کے چاند دیکھنے کی خبر پر عمل کریں۔",
+  hijri_how1:"1۔ عیسوی تاریخ درج کریں اور \"بدلیں\" پر ٹیپ کریں — ہجری تاریخ فوراً نظر آئے گی۔",
+  hijri_how2:"2۔ ہجری تاریخ معلوم کرنے کے لیے دن، مہینہ اور سال درج کریں اور \"بدلیں\" پر ٹیپ کریں۔",
+  hijri_how3:"3۔ صفحہ کھلتے ہی آج کی ہجری تاریخ اوپر دکھائی جاتی ہے۔",
+  hijri_faq1q:"ہجری تاریخ کنورٹر کیسے کام کرتا ہے؟",
+  hijri_faq1a:"آپ عیسوی تاریخ درج کریں اور ہجری تاریخ دیکھیں، یا ہجری تاریخ درج کریں اور عیسوی تاریخ معلوم کریں۔ یہ کوویتی (جدولی) اسلامی کیلنڈر استعمال کرتا ہے۔",
+  hijri_faq2q:"کیا ہجری تاریخ چاند دیکھنے سے مختلف ہو سکتی ہے؟",
+  hijri_faq2a:"جی ہاں، یہ جدولی کیلنڈر ہے اور مقامی چاند دیکھنے سے ایک دن کا فرق ہو سکتا ہے۔ رمضان اور عید کی درست تاریخ کے لیے مقامی چاند دیکھنے کی خبر پر عمل کریں۔",
+  hijri_faq3q:"کیا میں آج کی ہجری تاریخ دیکھ سکتا ہوں؟",
+  hijri_faq3a:"جی ہاں، صفحہ کھلتے ہی آج کی ہجری تاریخ اوپر دکھائی جاتی ہے۔",
+  hijri_faq4q:"کیا یہ ٹول مفت ہے؟",
+  hijri_faq4a:"جی ہاں، یہ ٹول مکمل طور پر مفت ہے اور اس کے لیے کسی اکاؤنٹ کی ضرورت نہیں۔"
+},en:{
+  hijri_intro:"Convert Gregorian dates to Hijri and Hijri dates to Gregorian.",
+  today_label:"Today's date",
+  g2h_title:"Gregorian to Hijri", g_date_label:"Gregorian date",
+  h2g_title:"Hijri to Gregorian", h_day_label:"Day", h_month_label:"Month", h_year_label:"Year (Hijri)",
+  convert_btn:"Convert",
+  g_error:"Please enter a valid date.",
+  h_error:"Please enter a valid Hijri date.",
+  hijri_note:"Note: this is the tabular (Kuwaiti) calendar. Its date can differ by a day from local moon sighting. For Ramadan, Eid and other important dates, follow the moon-sighting announcement in your area.",
+  hijri_how1:"1. Enter a Gregorian date and tap \"Convert\" — the Hijri date appears instantly.",
+  hijri_how2:"2. To find a Gregorian date, enter the Hijri day, month and year and tap \"Convert\".",
+  hijri_how3:"3. Today's Hijri date is shown at the top as soon as the page opens.",
+  hijri_faq1q:"How does the Hijri date converter work?",
+  hijri_faq1a:"Enter a Gregorian date to see the Hijri date, or enter a Hijri date to find the Gregorian date. It uses the Kuwaiti (tabular) Islamic calendar.",
+  hijri_faq2q:"Can the Hijri date differ from moon sighting?",
+  hijri_faq2a:"Yes, this is a tabular calendar and can differ by a day from local moon sighting. For the correct dates of Ramadan and Eid, follow the moon-sighting announcement in your area.",
+  hijri_faq3q:"Can I see today's Hijri date?",
+  hijri_faq3a:"Yes, today's Hijri date is shown at the top as soon as the page opens.",
+  hijri_faq4q:"Is this tool free?",
+  hijri_faq4a:"Yes, this tool is completely free and needs no account."
+}});
+applyLang(localStorage.getItem('deen-lang') || 'ur');
+});
+</script>
+</body>
+</html>
