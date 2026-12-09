@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رمضان کاؤنٹ ڈاؤن | Ramadan Countdown — دین ٹولز | Deen Tools</title>
+<meta name="description" content="اگلے رمضان تک کاؤنٹ ڈاؤن اور آج کی ہجری تاریخ دیکھیں۔ رمضان میں اپنے شہر کی سحری اور افطاری کا وقت جانیں۔ Countdown to the next Ramadan, today's Hijri date, and Sehri & Iftar times in Ramadan.">
+<link rel="canonical" href="https://deentools.github.io/tools/ramadan.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"اگلا رمضان کب شروع ہو رہا ہے؟","acceptedAnswer":{"@type":"Answer","text":"اس صفحے پر اگلے رمضان کی تاریخ اور اس تک کا لائیو کاؤنٹ ڈاؤن دکھایا جاتا ہے، جو ہجری (طبری) کیلنڈر سے حساب کر کے نکالی جاتی ہے۔"}},
+{"@type":"Question","name":"کیا یہ تاریخ حتمی ہے؟","acceptedAnswer":{"@type":"Answer","text":"نہیں، یہ تاریخ طبری ہجری کیلنڈر کے حساب سے ہے اور چاند دیکھنے پر آپ کے علاقے میں ایک دن کا فرق ہو سکتا ہے۔ حتمی اعلان اپنے مقامی چاند دیکھنے کے مطابق مانیں۔"}},
+{"@type":"Question","name":"سحری اور افطاری کا وقت کہاں سے آتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"رمضان میں سحری (فجر) اور افطاری (مغرب) کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں۔"}},
+{"@type":"Question","name":"کیا میں اپنا شہر بدل سکتا ہوں؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، رمضان میں آپ اپنا شہر اور ملک درج کر کے اپنے شہر کی سحری اور افطاری کا وقت دیکھ سکتے ہیں۔"}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="ram_h1">رمضان کاؤنٹ ڈاؤن</h1>
+<p data-i18n="ram_intro">اگلے رمضان تک کاؤنٹ ڈاؤن دیکھیں، اور رمضان میں اپنے شہر کی سحری و افطاری کا وقت جانیں۔</p>
+
+<div class="card">
+<p><strong data-i18n="ram_hijri_today">آج کی ہجری تاریخ</strong>: <span id="hijri-date">…</span></p>
+<p class="note" data-i18n="ram_note_tabular">نوٹ: تمام تاریخیں طبری (جدولی) ہجری کیلنڈر کے حساب سے ہیں، اس لیے آپ کے علاقے میں چاند دیکھنے پر ایک دن کا فرق ہو سکتا ہے۔</p>
+</div>
+
+<div class="card" id="countdown-view">
+<h2 data-i18n="ram_countdown_title">اگلے رمضان تک</h2>
+<p><span data-i18n="ram_target">یکم رمضان</span> <span id="ramadan-year"></span> — <span id="ramadan-date">…</span></p>
+<div class="result center">
+<span class="big"><span id="cd-days">…</span></span> <span data-i18n="ram_days">دن</span> &nbsp;
+<span class="big"><span id="cd-hours">…</span></span> <span data-i18n="ram_hours">گھنٹے</span> &nbsp;
+<span class="big"><span id="cd-minutes">…</span></span> <span data-i18n="ram_minutes">منٹ</span> &nbsp;
+<span class="big"><span id="cd-seconds">…</span></span> <span data-i18n="ram_seconds">سیکنڈ</span>
+</div>
+</div>
+
+<div class="card hidden" id="ramadan-view">
+<p class="result center"><strong data-i18n="ram_in_ramadan">رمضان مبارک!</strong></p>
+<label for="ram-city" data-i18n="ram_city">شہر</label>
+<input type="text" id="ram-city" value="Johannesburg" data-i18n-ph="ram_city_ph" placeholder="Johannesburg">
+<label for="ram-country" data-i18n="ram_country">ملک</label>
+<input type="text" id="ram-country" value="South Africa" data-i18n-ph="ram_country_ph" placeholder="South Africa">
+<div class="btn-row"><button class="btn" id="ram-get-times" data-i18n="ram_get_times">اوقات دیکھیں</button></div>
+<p class="muted hidden" id="ram-loading" data-i18n="ram_loading">اوقات لوڈ ہو رہے ہیں…</p>
+<p class="error hidden" id="ram-error"></p>
+<div class="result hidden" id="ram-timings">
+<p><strong data-i18n="ram_city_label">شہر</strong>: <span id="ram-city-name"></span></p>
+<p><strong data-i18n="ram_sehri">سحری (فجر)</strong>: <span class="big" id="ram-sehri-time">…</span></p>
+<p><strong data-i18n="ram_iftar">افطاری (مغرب)</strong>: <span class="big" id="ram-iftar-time">…</span></p>
+<p><strong id="next-event-label"></strong>: <span class="big" id="next-event-cd">…</span></p>
+</div>
+</div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="how_ram1">1۔ یہ صفحہ اگلے رمضان تک کا لائیو کاؤنٹ ڈاؤن خود بخود دکھاتا ہے — کچھ درج کرنے کی ضرورت نہیں۔</p>
+<p data-i18n="how_ram2">2۔ رمضان کے مہینے میں یہاں اپنے شہر اور ملک کا نام درج کریں اور "اوقات دیکھیں" پر ٹیپ کریں۔</p>
+<p data-i18n="how_ram3">3۔ آج کی سحری اور افطاری کا وقت اور اگلی سحری یا افطاری تک کا کاؤنٹ ڈاؤن دیکھیں۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="ram_faq1q">اگلا رمضان کب شروع ہو رہا ہے؟</summary><p data-i18n="ram_faq1a">اس صفحے پر اگلے رمضان کی تاریخ اور اس تک کا لائیو کاؤنٹ ڈاؤن دکھایا جاتا ہے، جو ہجری (طبری) کیلنڈر سے حساب کر کے نکالی جاتی ہے۔</p></details>
+<details><summary data-i18n="ram_faq2q">کیا یہ تاریخ حتمی ہے؟</summary><p data-i18n="ram_faq2a">نہیں، یہ تاریخ طبری ہجری کیلنڈر کے حساب سے ہے اور چاند دیکھنے پر آپ کے علاقے میں ایک دن کا فرق ہو سکتا ہے۔ حتمی اعلان اپنے مقامی چاند دیکھنے کے مطابق مانیں۔</p></details>
+<details><summary data-i18n="ram_faq3q">سحری اور افطاری کا وقت کہاں سے آتا ہے؟</summary><p data-i18n="ram_faq3a">رمضان میں سحری (فجر) اور افطاری (مغرب) کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں۔</p></details>
+<details><summary data-i18n="ram_faq4q">کیا میں اپنا شہر بدل سکتا ہوں؟</summary><p data-i18n="ram_faq4a">جی ہاں، رمضان میں آپ اپنا شہر اور ملک درج کر کے اپنے شہر کی سحری اور افطاری کا وقت دیکھ سکتے ہیں۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script src="../assets/ramadan.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){ addI18n({ur:{
+  ram_h1:"رمضان کاؤنٹ ڈاؤن",
+  ram_intro:"اگلے رمضان تک کاؤنٹ ڈاؤن دیکھیں، اور رمضان میں اپنے شہر کی سحری و افطاری کا وقت جانیں۔",
+  ram_hijri_today:"آج کی ہجری تاریخ",
+  ram_note_tabular:"نوٹ: تمام تاریخیں طبری (جدولی) ہجری کیلنڈر کے حساب سے ہیں، اس لیے آپ کے علاقے میں چاند دیکھنے پر ایک دن کا فرق ہو سکتا ہے۔",
+  ram_countdown_title:"اگلے رمضان تک",
+  ram_target:"یکم رمضان",
+  ram_days:"دن", ram_hours:"گھنٹے", ram_minutes:"منٹ", ram_seconds:"سیکنڈ",
+  ram_in_ramadan:"رمضان مبارک!",
+  ram_city:"شہر", ram_country:"ملک",
+  ram_city_ph:"Johannesburg", ram_country_ph:"South Africa",
+  ram_get_times:"اوقات دیکھیں",
+  ram_loading:"اوقات لوڈ ہو رہے ہیں…",
+  ram_error:"اوقات حاصل نہیں ہو سکے۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
+  ram_city_label:"شہر",
+  ram_sehri:"سحری (فجر)", ram_iftar:"افطاری (مغرب)",
+  ram_next_sehri:"اگلی سحری تک", ram_next_iftar:"افطاری تک", ram_next_sehri_tomorrow:"اگلی سحری (کل) تک",
+  how_ram1:"1۔ یہ صفحہ اگلے رمضان تک کا لائیو کاؤنٹ ڈاؤن خود بخود دکھاتا ہے — کچھ درج کرنے کی ضرورت نہیں۔",
+  how_ram2:"2۔ رمضان کے مہینے میں یہاں اپنے شہر اور ملک کا نام درج کریں اور \"اوقات دیکھیں\" پر ٹیپ کریں۔",
+  how_ram3:"3۔ آج کی سحری اور افطاری کا وقت اور اگلی سحری یا افطاری تک کا کاؤنٹ ڈاؤن دیکھیں۔",
+  ram_faq1q:"اگلا رمضان کب شروع ہو رہا ہے؟",
+  ram_faq1a:"اس صفحے پر اگلے رمضان کی تاریخ اور اس تک کا لائیو کاؤنٹ ڈاؤن دکھایا جاتا ہے، جو ہجری (طبری) کیلنڈر سے حساب کر کے نکالی جاتی ہے۔",
+  ram_faq2q:"کیا یہ تاریخ حتمی ہے؟",
+  ram_faq2a:"نہیں، یہ تاریخ طبری ہجری کیلنڈر کے حساب سے ہے اور چاند دیکھنے پر آپ کے علاقے میں ایک دن کا فرق ہو سکتا ہے۔ حتمی اعلان اپنے مقامی چاند دیکھنے کے مطابق مانیں۔",
+  ram_faq3q:"سحری اور افطاری کا وقت کہاں سے آتا ہے؟",
+  ram_faq3a:"رمضان میں سحری (فجر) اور افطاری (مغرب) کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں۔",
+  ram_faq4q:"کیا میں اپنا شہر بدل سکتا ہوں؟",
+  ram_faq4a:"جی ہاں، رمضان میں آپ اپنا شہر اور ملک درج کر کے اپنے شہر کی سحری اور افطاری کا وقت دیکھ سکتے ہیں۔"
+},en:{
+  ram_h1:"Ramadan Countdown",
+  ram_intro:"See the countdown to the next Ramadan, and in Ramadan find Sehri & Iftar times for your city.",
+  ram_hijri_today:"Today's Hijri date",
+  ram_note_tabular:"Note: all dates are by the tabular Islamic calendar, so they can differ by a day from local moon sighting in your area.",
+  ram_countdown_title:"Until the next Ramadan",
+  ram_target:"1 Ramadan",
+  ram_days:"days", ram_hours:"hours", ram_minutes:"minutes", ram_seconds:"seconds",
+  ram_in_ramadan:"Ramadan Mubarak!",
+  ram_city:"City", ram_country:"Country",
+  ram_city_ph:"Johannesburg", ram_country_ph:"South Africa",
+  ram_get_times:"Show times",
+  ram_loading:"Loading times…",
+  ram_error:"Could not load the times. Please check your internet connection and try again.",
+  ram_city_label:"City",
+  ram_sehri:"Sehri (Fajr)", ram_iftar:"Iftar (Maghrib)",
+  ram_next_sehri:"Until next Sehri", ram_next_iftar:"Until Iftar", ram_next_sehri_tomorrow:"Until next Sehri (tomorrow)",
+  how_ram1:"1. This page automatically shows a live countdown to the next Ramadan — nothing to enter.",
+  how_ram2:"2. In the month of Ramadan, enter your city and country here and tap \"Show times\".",
+  how_ram3:"3. See today's Sehri and Iftar times and the countdown to the next Sehri or Iftar.",
+  ram_faq1q:"When does the next Ramadan start?",
+  ram_faq1a:"This page shows the date of the next Ramadan and a live countdown to it, calculated from the tabular Hijri calendar.",
+  ram_faq2q:"Is this date final?",
+  ram_faq2a:"No — this date is by the tabular Hijri calendar and can differ by a day from local moon sighting in your area. Follow your local moon-sighting announcement for the final date.",
+  ram_faq3q:"Where do Sehri and Iftar times come from?",
+  ram_faq3a:"In Ramadan, Sehri (Fajr) and Iftar (Maghrib) times come from the free Aladhan API.",
+  ram_faq4q:"Can I change my city?",
+  ram_faq4a:"Yes — in Ramadan you can enter your city and country to see Sehri and Iftar times for your city."
+}});
+applyLang(localStorage.getItem('deen-lang')||'ur'); });
+</script>
+</body>
+</html>
