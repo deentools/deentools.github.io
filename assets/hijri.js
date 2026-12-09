@@ -66,12 +66,12 @@
 
   function hijriMonthName(m, lang){
     if (m < 1 || m > 12) return '';
-    return (lang === 'en') ? MONTHS_EN[m - 1] : MONTHS_UR[m - 1];
+    return (lang === 'ar' || lang === 'fa' || lang === 'ur') ? MONTHS_UR[m - 1] : MONTHS_EN[m - 1];
   }
 
   function formatHijri(h, lang){
-    if (lang === 'en') return h.day + ' ' + hijriMonthName(h.month, 'en') + ' ' + h.year + ' AH';
-    return h.day + ' ' + hijriMonthName(h.month, 'ur') + ' ' + h.year + 'ھ';
+    if (lang === 'ar' || lang === 'fa' || lang === 'ur') return h.day + ' ' + hijriMonthName(h.month, lang) + ' ' + h.year + 'ھ';
+    return h.day + ' ' + hijriMonthName(h.month, lang) + ' ' + h.year + ' AH';
   }
 
   function formatGregorian(g, lang){
