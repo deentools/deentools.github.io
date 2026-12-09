@@ -49,14 +49,14 @@ var HIJRI_MONTHS = {
 };
 function hijriDateString(date, lang){
   var h = gregorianToHijri(date || new Date());
-  var names = HIJRI_MONTHS[lang] || HIJRI_MONTHS.ur;
+  var names = (lang === 'ar' || lang === 'fa' || lang === 'ur') ? HIJRI_MONTHS.ur : HIJRI_MONTHS.en;
   return h.day + ' ' + names[h.month - 1] + ' ' + h.year;
 }
 
 /* ---------- helpers ---------- */
 function $(id){ return document.getElementById(id); }
 function t(key){
-  var lang = (document.documentElement.lang === 'en') ? 'en' : 'ur';
+  var lang = document.documentElement.lang || 'ur';
   var dict = (window.I18N && window.I18N[lang]) || {};
   return dict[key] || key;
 }
@@ -107,7 +107,7 @@ var nextEvent = null;       /* {labelKey, at: Date} (Ramadan view) */
 
 function renderHijriDate(){
   var el = $('hijri-date');
-  if (el) el.textContent = hijriDateString(new Date(), (document.documentElement.lang === 'en') ? 'en' : 'ur');
+  if (el) el.textContent = hijriDateString(new Date(), document.documentElement.lang || 'ur');
 }
 function renderCountdown(){
   var el = $('cd-days'); if (!el || !ramadanTarget) return;
@@ -127,11 +127,14 @@ function renderNextEvent(){
     : (pad(p.hours) + ':' + pad(p.minutes) + ':' + pad(p.seconds));
 }
 
-function showError(msg){
+var lastErrorKey = null;
+function showError(key){
+  lastErrorKey = key;
   var el = $('ram-error');
-  if (el){ el.textContent = msg; el.classList.remove('hidden'); }
+  if (el){ el.textContent = t(key); el.classList.remove('hidden'); }
 }
 function hideError(){
+  lastErrorKey = null;
   var el = $('ram-error');
   if (el) el.classList.add('hidden');
 }
@@ -170,7 +173,7 @@ function loadTimings(){
     .catch(function(){
       if (loading) loading.classList.add('hidden');
       if (btn) btn.disabled = false;
-      showError(t('ram_error'));
+      showError('ram_error');
     });
 }
 
@@ -178,8 +181,10 @@ function renderTargetDate(){
   if (!ramadanTarget) return;
   var targetEl = $('ramadan-date');
   if (targetEl){
+    var LOCALES = { ar:'ar', bn:'bn', en:'en-GB', es:'es', fa:'fa', fr:'fr', id:'id', ms:'ms', tr:'tr', ur:'ur-PK' };
+    var loc = LOCALES[document.documentElement.lang] || 'ur-PK';
     targetEl.textContent = ramadanTarget.toLocaleDateString(
-      (document.documentElement.lang === 'en') ? 'en-GB' : 'ur-PK',
+      loc,
       { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 }
@@ -216,6 +221,7 @@ window.onLangChange = function(){
   renderTargetDate();
   renderCountdown();
   renderNextEvent();
+  if (lastErrorKey) showError(lastErrorKey);
 };
 document.addEventListener('DOMContentLoaded', init);
 
