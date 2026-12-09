@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وراثت کیلکولیٹر | Islamic Inheritance Calculator — دین ٹولز | Deen Tools</title>
+<meta name="description" content="شرعی حصوں کے مطابق وراثت کی تقسیم معلوم کریں — شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی کے حصے۔ Work out shares of an estate under Islamic faraid rules for husband, wife, father, mother, sons and daughters.">
+<link rel="canonical" href="https://deentools.github.io/tools/inheritance.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"کیا یہ کیلکولیٹر مکمل ہے؟","acceptedAnswer":{"@type":"Answer","text":"نہیں، یہ صرف عام صورتوں کے لیے سادہ رہنما ہے — شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی۔ پیچیدہ صورتوں کے لیے کسی عالم سے رجوع کریں۔"}},
+{"@type":"Question","name":"بیویوں میں حصہ کیسے تقسیم ہوتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"بیوی کا حصہ (اولاد ہو تو 1/8، ورنہ 1/4) تمام بیویوں میں برابر تقسیم ہوتا ہے۔"}},
+{"@type":"Question","name":"بیٹے اور بیٹی کے حصے میں کیا فرق ہے؟","acceptedAnswer":{"@type":"Answer","text":"باقی ماندہ جائیداد میں ہر بیٹے کو بیٹی سے دوگنا حصہ ملتا ہے (2:1)۔"}},
+{"@type":"Question","name":"عول کیا ہے؟","acceptedAnswer":{"@type":"Answer","text":"جب مقررہ حصوں کا مجموعہ پوری جائیداد سے زیادہ ہو جائے تو تمام حصے تناسب سے کم کر دیے جاتے ہیں تاکہ مجموعہ برابر ہو جائے۔ اسے عول کہتے ہیں۔"}}
+]}
+</script>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="inh_h1">وراثت کیلکولیٹر</h1>
+<p data-i18n="inh_intro">شرعی حصوں کے مطابق وراثت کی تقسیم معلوم کریں۔ جائیداد کی رقم اور وارثوں کی تعداد درج کریں۔</p>
+
+<div class="card">
+<p class="note" data-i18n="inh_note_simple">یہ کیلکولیٹر صرف عام صورتوں کے لیے ہے: شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی۔ اس میں بھائی بہن یا دیگر وارث شامل نہیں ہیں۔ پیچیدہ صورتوں کے لیے کسی عالم سے رجوع کریں۔</p>
+<form id="inh-form">
+<label for="inh-estate" data-i18n="inh_estate">جائیداد کی کل رقم (روپے)</label>
+<input type="number" id="inh-estate" min="0" step="0.01" inputmode="decimal" value="1200000" data-i18n-ph="inh_estate_ph" placeholder="1200000">
+<label for="inh-husband" data-i18n="inh_husband">شوہر</label>
+<input type="number" id="inh-husband" min="0" max="1" step="1" value="0">
+<label for="inh-wives" data-i18n="inh_wives">بیوی (تعداد)</label>
+<input type="number" id="inh-wives" min="0" max="4" step="1" value="0">
+<label for="inh-father" data-i18n="inh_father">والد</label>
+<input type="number" id="inh-father" min="0" max="1" step="1" value="0">
+<label for="inh-mother" data-i18n="inh_mother">والدہ</label>
+<input type="number" id="inh-mother" min="0" max="1" step="1" value="0">
+<label for="inh-sons" data-i18n="inh_sons">بیٹے (تعداد)</label>
+<input type="number" id="inh-sons" min="0" step="1" value="0">
+<label for="inh-daughters" data-i18n="inh_daughters">بیٹیاں (تعداد)</label>
+<input type="number" id="inh-daughters" min="0" step="1" value="0">
+<div class="btn-row"><button class="btn" type="submit" id="inh-calc" data-i18n="inh_calc">حساب کریں</button></div>
+</form>
+<div class="result hidden" id="inh-result"></div>
+<p class="note" data-i18n="inh_note_scholar">یہ ایک سادہ رہنما ہے، فتویٰ نہیں۔ پیچیدہ یا متنازعہ صورتوں میں کسی مستند عالم یا مفتی سے رجوع کریں۔</p>
+</div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="how_inh1">1۔ جائیداد کی کل رقم درج کریں۔</p>
+<p data-i18n="how_inh2">2۔ ہر وارث کی تعداد درج کریں — شوہر اور والد/والدہ 0 یا 1، بیویاں 0 سے 4، بیٹے اور بیٹیاں جتنی ہوں۔</p>
+<p data-i18n="how_inh3">3۔ "حساب کریں" پر ٹیپ کریں — ہر وارث کا حصہ بطور کسر اور رقم دکھایا جائے گا، اور کل جائیداد کے برابر ہوگا۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="inh_faq1q">کیا یہ کیلکولیٹر مکمل ہے؟</summary><p data-i18n="inh_faq1a">نہیں، یہ صرف عام صورتوں کے لیے سادہ رہنما ہے — شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی۔ پیچیدہ صورتوں کے لیے کسی عالم سے رجوع کریں۔</p></details>
+<details><summary data-i18n="inh_faq2q">بیویوں میں حصہ کیسے تقسیم ہوتا ہے؟</summary><p data-i18n="inh_faq2a">بیوی کا حصہ (اولاد ہو تو 1/8، ورنہ 1/4) تمام بیویوں میں برابر تقسیم ہوتا ہے۔</p></details>
+<details><summary data-i18n="inh_faq3q">بیٹے اور بیٹی کے حصے میں کیا فرق ہے؟</summary><p data-i18n="inh_faq3a">باقی ماندہ جائیداد میں ہر بیٹے کو بیٹی سے دوگنا حصہ ملتا ہے (2:1)۔</p></details>
+<details><summary data-i18n="inh_faq4q">عول کیا ہے؟</summary><p data-i18n="inh_faq4a">جب مقررہ حصوں کا مجموعہ پوری جائیداد سے زیادہ ہو جائے تو تمام حصے تناسب سے کم کر دیے جاتے ہیں تاکہ مجموعہ برابر ہو جائے۔ اسے عول کہتے ہیں۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script src="../assets/inheritance.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){ addI18n({ur:{
+  inh_h1:"وراثت کیلکولیٹر",
+  inh_intro:"شرعی حصوں کے مطابق وراثت کی تقسیم معلوم کریں۔ جائیداد کی رقم اور وارثوں کی تعداد درج کریں۔",
+  inh_note_simple:"یہ کیلکولیٹر صرف عام صورتوں کے لیے ہے: شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی۔ اس میں بھائی بہن یا دیگر وارث شامل نہیں ہیں۔ پیچیدہ صورتوں کے لیے کسی عالم سے رجوع کریں۔",
+  inh_estate:"جائیداد کی کل رقم (روپے)", inh_estate_ph:"1200000",
+  inh_husband:"شوہر", inh_wives:"بیوی (تعداد)", inh_father:"والد", inh_mother:"والدہ",
+  inh_sons:"بیٹے (تعداد)", inh_daughters:"بیٹیاں (تعداد)",
+  inh_n_husband:"شوہر", inh_n_wives:"بیوی", inh_n_father:"والد", inh_n_mother:"والدہ",
+  inh_n_sons:"بیٹے", inh_n_daughters:"بیٹیاں",
+  inh_calc:"حساب کریں",
+  inh_heir:"وارث", inh_share:"حصہ", inh_amount:"رقم (روپے)", inh_total:"کل",
+  inh_each:"ہر ایک",
+  inh_awl_note:"عول لاگو ہوا: مقررہ حصوں کا مجموعہ جائیداد سے زیادہ تھا، اس لیے تمام حصے تناسب سے کم کر دیے گئے۔",
+  inh_radd_note:"رد لاگو ہوا: بچا ہوا حصہ مقررہ حصے والے وارثوں (شوہر/بیوی کے علاوہ) میں ان کے حصوں کے تناسب سے تقسیم کر دیا گیا۔",
+  inh_no_heirs:"براہ کرم کم از کم ایک وارث درج کریں۔",
+  inh_bad_estate:"براہ کرم جائیداد کی درست رقم درج کریں۔",
+  inh_note_scholar:"یہ ایک سادہ رہنما ہے، فتویٰ نہیں۔ پیچیدہ یا متنازعہ صورتوں میں کسی مستند عالم یا مفتی سے رجوع کریں۔",
+  how_inh1:"1۔ جائیداد کی کل رقم درج کریں۔",
+  how_inh2:"2۔ ہر وارث کی تعداد درج کریں — شوہر اور والد/والدہ 0 یا 1، بیویاں 0 سے 4، بیٹے اور بیٹیاں جتنی ہوں۔",
+  how_inh3:"3۔ \"حساب کریں\" پر ٹیپ کریں — ہر وارث کا حصہ بطور کسر اور رقم دکھایا جائے گا، اور کل جائیداد کے برابر ہوگا۔",
+  inh_faq1q:"کیا یہ کیلکولیٹر مکمل ہے؟",
+  inh_faq1a:"نہیں، یہ صرف عام صورتوں کے لیے سادہ رہنما ہے — شوہر، بیوی، والد، والدہ، بیٹے اور بیٹی۔ پیچیدہ صورتوں کے لیے کسی عالم سے رجوع کریں۔",
+  inh_faq2q:"بیویوں میں حصہ کیسے تقسیم ہوتا ہے؟",
+  inh_faq2a:"بیوی کا حصہ (اولاد ہو تو 1/8، ورنہ 1/4) تمام بیویوں میں برابر تقسیم ہوتا ہے۔",
+  inh_faq3q:"بیٹے اور بیٹی کے حصے میں کیا فرق ہے؟",
+  inh_faq3a:"باقی ماندہ جائیداد میں ہر بیٹے کو بیٹی سے دوگنا حصہ ملتا ہے (2:1)۔",
+  inh_faq4q:"عول کیا ہے؟",
+  inh_faq4a:"جب مقررہ حصوں کا مجموعہ پوری جائیداد سے زیادہ ہو جائے تو تمام حصے تناسب سے کم کر دیے جاتے ہیں تاکہ مجموعہ برابر ہو جائے۔ اسے عول کہتے ہیں۔"
+},en:{
+  inh_h1:"Inheritance Calculator",
+  inh_intro:"Work out shares of an estate under Islamic faraid rules. Enter the estate amount and the number of each heir.",
+  inh_note_simple:"This calculator covers common cases only: husband, wife, father, mother, sons and daughters. It does not cover siblings or other heirs. For complex cases, consult a scholar.",
+  inh_estate:"Total estate amount (PKR)", inh_estate_ph:"1200000",
+  inh_husband:"Husband", inh_wives:"Wife (count)", inh_father:"Father", inh_mother:"Mother",
+  inh_sons:"Sons (count)", inh_daughters:"Daughters (count)",
+  inh_n_husband:"Husband", inh_n_wives:"Wife", inh_n_father:"Father", inh_n_mother:"Mother",
+  inh_n_sons:"Sons", inh_n_daughters:"Daughters",
+  inh_calc:"Calculate",
+  inh_heir:"Heir", inh_share:"Share", inh_amount:"Amount (PKR)", inh_total:"Total",
+  inh_each:"each",
+  inh_awl_note:"'Awl applied: the fixed shares added up to more than the estate, so all shares were reduced proportionally.",
+  inh_radd_note:"Radd applied: the leftover was shared among the fixed-share heirs (except the spouse) in proportion to their shares.",
+  inh_no_heirs:"Please enter at least one heir.",
+  inh_bad_estate:"Please enter a valid estate amount.",
+  inh_note_scholar:"This is a simplified guide, not a fatwa. For complex or disputed cases, consult a qualified scholar or mufti.",
+  how_inh1:"1. Enter the total estate amount.",
+  how_inh2:"2. Enter the number of each heir — husband and father/mother 0 or 1, wives 0 to 4, sons and daughters as many as there are.",
+  how_inh3:"3. Tap \"Calculate\" — each heir's share is shown as a fraction and an amount, totalling the full estate.",
+  inh_faq1q:"Is this calculator complete?",
+  inh_faq1a:"No — it is a simplified guide for common cases only: husband, wife, father, mother, sons and daughters. For complex cases, consult a scholar.",
+  inh_faq2q:"How is the share split among wives?",
+  inh_faq2a:"The wife's share (1/8 if there are children, otherwise 1/4) is split equally among all wives.",
+  inh_faq3q:"What is the difference between a son's and a daughter's share?",
+  inh_faq3a:"From the residue, each son receives twice a daughter's share (2:1).",
+  inh_faq4q:"What is 'awl?",
+  inh_faq4a:"When the fixed shares add up to more than the whole estate, all shares are reduced proportionally so they sum to the estate. This is called 'awl."
+}});
+applyLang(localStorage.getItem('deen-lang')||'ur'); });
+</script>
+</body>
+</html>
