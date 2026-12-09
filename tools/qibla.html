@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قبلہ فائنڈر | Qibla Finder — دین ٹولز | Deen Tools</title>
+<meta name="description" content="اپنی جگہ سے قبلے کی سمت، ڈگری اور مکہ سے فاصلہ معلوم کریں — کمپاس کے ساتھ۔ Find the qibla direction, bearing and distance to Makkah from your location, with a compass dial.">
+<link rel="canonical" href="https://deentools.github.io/tools/qibla.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/qibla.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"قبلے کی سمت کیسے نکالی جاتی ہے؟","acceptedAnswer":{"@type":"Answer","text":"قبلے کی سمت آپ کے عرض البلد اور طول البلد سے کعبہ (مکہ) تک کے گریٹ سرکل فارمولے سے نکالی جاتی ہے۔"}},
+{"@type":"Question","name":"کیا مجھے اپنی لوکیشن شیئر کرنی ہوگی؟","acceptedAnswer":{"@type":"Answer","text":"نہیں، آپ لوکیشن شیئر کیے بغیر عرض البلد اور طول البلد خود لکھ سکتے ہیں، یا کسی شہر کا بٹن دبا سکتے ہیں۔"}},
+{"@type":"Question","name":"کمپاس کام کیسے کرتا ہے؟","acceptedAnswer":{"@type":"Answer","text":"اگر آپ کا فون کمپاس سینسر دیتا ہے تو ڈائل آپ کے رخ کے ساتھ گھومتا ہے؛ ورنہ ڈائل پر قبلے کی سمت ساکن دکھائی جاتی ہے۔"}},
+{"@type":"Question","name":"کیا یہ درست ہے؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، حساب کتاب معیاری فارمولے پر مبنی ہے؛ بہترین نتیجے کے لیے فون کو مقناطیسی چیزوں سے دور رکھیں اور کیلیبریٹ کریں۔"}}
+]}
+</script>
+<style>
+.compass-wrap{display:flex;justify-content:center;margin:16px 0}
+.compass{width:220px;height:220px;max-width:80vw;border-radius:50%;border:3px solid var(--green);background:var(--green-soft);position:relative;flex:none}
+.compass .dial{position:absolute;inset:0;transition:transform .3s linear}
+.compass .n{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-weight:700;color:var(--danger);font-size:1.1rem}
+.compass .e,.compass .s,.compass .w{position:absolute;font-weight:700;color:var(--green)}
+.compass .e{top:50%;right:10px;transform:translateY(-50%)}
+.compass .s{bottom:8px;left:50%;transform:translateX(-50%)}
+.compass .w{top:50%;left:10px;transform:translateY(-50%)}
+.compass .needle{position:absolute;inset:0;transition:transform .3s ease}
+.compass .needle::before{content:"";position:absolute;top:26px;left:50%;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:64px solid var(--gold)}
+.compass .needle::after{content:"";position:absolute;bottom:26px;left:50%;transform:translateX(-50%);border-left:8px solid transparent;border-right:8px solid transparent;border-top:44px solid var(--green)}
+.compass .hub{position:absolute;top:50%;left:50%;width:16px;height:16px;background:var(--green);border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+</style>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="t_qibla">قبلہ فائنڈر</h1>
+<p data-i18n="qb_intro">اپنی جگہ سے قبلے کی سمت اور ڈگری معلوم کریں۔</p>
+
+<div class="card">
+<div class="btn-row"><button class="btn" id="qb-locate" data-i18n="qb_locate">📍 میری لوکیشن استعمال کریں</button></div>
+<label for="qb-lat" data-i18n="qb_lat">عرض البلد (Latitude)</label>
+<input type="number" id="qb-lat" step="any" placeholder="-26.2041">
+<label for="qb-lon" data-i18n="qb_lon">طول البلد (Longitude)</label>
+<input type="number" id="qb-lon" step="any" placeholder="28.0473">
+<div class="btn-row"><button class="btn gold" id="qb-calc" data-i18n="qb_calc">قبلے کی سمت دیکھیں</button></div>
+<p class="muted" data-i18n="qb_cities_label">فوری شہر:</p>
+<div class="chips">
+<button class="chip" data-city="johannesburg" data-i18n="qb_city_jhb">جوہانسبرگ</button>
+<button class="chip" data-city="karachi" data-i18n="qb_city_khi">کراچی</button>
+<button class="chip" data-city="london" data-i18n="qb_city_lon">لندن</button>
+<button class="chip" data-city="newyork" data-i18n="qb_city_nyc">نیویارک</button>
+<button class="chip" data-city="kualalumpur" data-i18n="qb_city_kul">کوالالمپور</button>
+</div>
+</div>
+
+<div id="qb-error" class="error hidden"><span id="qb-error-msg"></span></div>
+
+<div id="qb-result" class="result hidden">
+<div class="center"><span data-i18n="qb_bearing_label">قبلے کی سمت</span>: <span class="big" id="qb-bearing">—</span></div>
+<p class="center"><span data-i18n="qb_distance_label">مکہ سے فاصلہ</span>: <strong id="qb-distance">—</strong></p>
+<div class="compass-wrap"><div class="compass"><div class="dial" id="qb-dial">
+<span class="n">N</span><span class="e">E</span><span class="s">S</span><span class="w">W</span>
+<div class="needle" id="qb-needle"></div><div class="hub"></div>
+</div></div></div>
+<p class="center muted"><span data-i18n="qb_heading_label">آپ کا رخ (کمپاس)</span>: <span id="qb-heading">—</span></p>
+<p class="note" data-i18n="qb_compass_note">سنہری سوئی قبلے کی طرف اشارہ کرتی ہے۔ اگر آپ کا فون کمپاس دیتا ہے تو ڈائل آپ کے رخ کے ساتھ گھومے گا — سوئی کو اپنے سامنے لائیں۔</p>
+</div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="qb_how1">1۔ "میری لوکیشن استعمال کریں" دبائیں، یا عرض البلد اور طول البلد لکھیں، یا کسی شہر کا بٹن دبائیں۔</p>
+<p data-i18n="qb_how2">2۔ قبلے کی ڈگری اور مکہ سے فاصلہ نظر آئے گا، اور کمپاس پر سنہری سوئی قبلے کی سمت دکھائے گی۔</p>
+<p data-i18n="qb_how3">3۔ فون کو ہاتھ میں پکڑ کر گھومیں — سوئی کو اپنے سامنے لائیں تو آپ قبلے کی طرف رخ کر رہے ہیں۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="qb_faq1q">قبلے کی سمت کیسے نکالی جاتی ہے؟</summary><p data-i18n="qb_faq1a">قبلے کی سمت آپ کے عرض البلد اور طول البلد سے کعبہ (مکہ) تک کے گریٹ سرکل فارمولے سے نکالی جاتی ہے۔</p></details>
+<details><summary data-i18n="qb_faq2q">کیا مجھے اپنی لوکیشن شیئر کرنی ہوگی؟</summary><p data-i18n="qb_faq2a">نہیں، آپ لوکیشن شیئر کیے بغیر عرض البلد اور طول البلد خود لکھ سکتے ہیں، یا کسی شہر کا بٹن دبا سکتے ہیں۔</p></details>
+<details><summary data-i18n="qb_faq3q">کمپاس کام کیسے کرتا ہے؟</summary><p data-i18n="qb_faq3a">اگر آپ کا فون کمپاس سینسر دیتا ہے تو ڈائل آپ کے رخ کے ساتھ گھومتا ہے؛ ورنہ ڈائل پر قبلے کی سمت ساکن دکھائی جاتی ہے۔</p></details>
+<details><summary data-i18n="qb_faq4q">کیا یہ درست ہے؟</summary><p data-i18n="qb_faq4a">جی ہاں، حساب کتاب معیاری فارمولے پر مبنی ہے؛ بہترین نتیجے کے لیے فون کو مقناطیسی چیزوں سے دور رکھیں اور کیلیبریٹ کریں۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){ addI18n({ur:{
+  qb_intro:"اپنی جگہ سے قبلے کی سمت اور ڈگری معلوم کریں۔",
+  qb_locate:"📍 میری لوکیشن استعمال کریں", qb_lat:"عرض البلد (Latitude)", qb_lon:"طول البلد (Longitude)",
+  qb_calc:"قبلے کی سمت دیکھیں", qb_cities_label:"فوری شہر:",
+  qb_city_jhb:"جوہانسبرگ", qb_city_khi:"کراچی", qb_city_lon:"لندن", qb_city_nyc:"نیویارک", qb_city_kul:"کوالالمپور",
+  qb_bearing_label:"قبلے کی سمت", qb_distance_label:"مکہ سے فاصلہ", qb_heading_label:"آپ کا رخ (کمپاس)",
+  qb_compass_note:"سنہری سوئی قبلے کی طرف اشارہ کرتی ہے۔ اگر آپ کا فون کمپاس دیتا ہے تو ڈائل آپ کے رخ کے ساتھ گھومے گا — سوئی کو اپنے سامنے لائیں۔",
+  qb_enter_coords:"براہ کرم درست عرض البلد (-90 سے 90) اور طول البلد (-180 سے 180) درج کریں۔",
+  qb_geo_denied:"لوکیشن کی اجازت نہیں ملی۔ براہ کرم براؤزر کی سیٹنگز میں لوکیشن کی اجازت دیں، یا عرض البلد اور طول البلد خود لکھیں۔",
+  qb_geo_unavailable:"لوکیشن دستیاب نہیں ہے۔ براہ کرم عرض البلد اور طول البلد خود لکھیں یا کسی شہر کا بٹن دبائیں۔",
+  qb_how1:"1۔ \"میری لوکیشن استعمال کریں\" دبائیں، یا عرض البلد اور طول البلد لکھیں، یا کسی شہر کا بٹن دبائیں۔",
+  qb_how2:"2۔ قبلے کی ڈگری اور مکہ سے فاصلہ نظر آئے گا، اور کمپاس پر سنہری سوئی قبلے کی سمت دکھائے گی۔",
+  qb_how3:"3۔ فون کو ہاتھ میں پکڑ کر گھومیں — سوئی کو اپنے سامنے لائیں تو آپ قبلے کی طرف رخ کر رہے ہیں۔",
+  qb_faq1q:"قبلے کی سمت کیسے نکالی جاتی ہے؟", qb_faq1a:"قبلے کی سمت آپ کے عرض البلد اور طول البلد سے کعبہ (مکہ) تک کے گریٹ سرکل فارمولے سے نکالی جاتی ہے۔",
+  qb_faq2q:"کیا مجھے اپنی لوکیشن شیئر کرنی ہوگی؟", qb_faq2a:"نہیں، آپ لوکیشن شیئر کیے بغیر عرض البلد اور طول البلد خود لکھ سکتے ہیں، یا کسی شہر کا بٹن دبا سکتے ہیں۔",
+  qb_faq3q:"کمپاس کام کیسے کرتا ہے؟", qb_faq3a:"اگر آپ کا فون کمپاس سینسر دیتا ہے تو ڈائل آپ کے رخ کے ساتھ گھومتا ہے؛ ورنہ ڈائل پر قبلے کی سمت ساکن دکھائی جاتی ہے۔",
+  qb_faq4q:"کیا یہ درست ہے؟", qb_faq4a:"جی ہاں، حساب کتاب معیاری فارمولے پر مبنی ہے؛ بہترین نتیجے کے لیے فون کو مقناطیسی چیزوں سے دور رکھیں اور کیلیبریٹ کریں۔"
+},en:{
+  qb_intro:"Find the qibla direction and bearing from your location.",
+  qb_locate:"📍 Use my location", qb_lat:"Latitude", qb_lon:"Longitude",
+  qb_calc:"Show qibla direction", qb_cities_label:"Quick cities:",
+  qb_city_jhb:"Johannesburg", qb_city_khi:"Karachi", qb_city_lon:"London", qb_city_nyc:"New York", qb_city_kul:"Kuala Lumpur",
+  qb_bearing_label:"Qibla bearing", qb_distance_label:"Distance to Makkah", qb_heading_label:"Your heading (compass)",
+  qb_compass_note:"The gold needle points to the qibla. If your phone gives a compass heading, the dial turns with you — bring the needle to the top.",
+  qb_enter_coords:"Please enter a valid latitude (-90 to 90) and longitude (-180 to 180).",
+  qb_geo_denied:"Location permission was not given. Please allow location in your browser settings, or enter latitude and longitude yourself.",
+  qb_geo_unavailable:"Location is not available. Please enter latitude and longitude yourself, or tap a city button.",
+  qb_how1:"1. Tap \"Use my location\", or enter latitude and longitude, or tap a city button.",
+  qb_how2:"2. You will see the qibla bearing in degrees and the distance to Makkah, with the gold needle on the compass pointing to the qibla.",
+  qb_how3:"3. Hold your phone and turn — when the needle is at the top, you are facing the qibla.",
+  qb_faq1q:"How is the qibla direction calculated?", qb_faq1a:"The qibla direction is calculated from your latitude and longitude to the Kaaba (Makkah) using the great-circle formula.",
+  qb_faq2q:"Do I have to share my location?", qb_faq2a:"No — you can enter latitude and longitude yourself, or tap a city button, without sharing your location.",
+  qb_faq3q:"How does the compass work?", qb_faq3a:"If your phone gives a compass sensor reading, the dial turns with your heading; otherwise the dial shows the static qibla direction.",
+  qb_faq4q:"Is it accurate?", qb_faq4a:"Yes, the calculation uses the standard formula; for the best result keep your phone away from magnets and calibrate it."
+}}); applyLang(localStorage.getItem('deen-lang')||'ur'); });
+</script>
+</body>
+</html>
