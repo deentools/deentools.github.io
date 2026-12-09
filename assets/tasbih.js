@@ -4,10 +4,10 @@
 
   var STORAGE_KEY = 'deen-tasbih';
   var PHRASES = {
-    subhanallah: { ur: 'سبحان اللہ', en: 'SubhanAllah' },
-    alhamdulillah: { ur: 'الحمد للہ', en: 'Alhamdulillah' },
-    allahuakbar: { ur: 'اللہ اکبر', en: 'Allahu Akbar' },
-    lailaha: { ur: 'لا الہ الا اللہ', en: 'La ilaha illallah' }
+    subhanallah: { ar: 'سُبْحَانَ اللهِ', bn: 'সুবহানাল্লাহ', en: 'SubhanAllah', es: 'SubhanAllah', fa: 'سبحان‌الله', fr: 'SubhanAllah', id: 'SubhanAllah', ms: 'SubhanAllah', tr: 'SubhanAllah', ur: 'سبحان اللہ' },
+    alhamdulillah: { ar: 'الْحَمْدُ لِلَّهِ', bn: 'আলহামদুলিল্লাহ', en: 'Alhamdulillah', es: 'Alhamdulillah', fa: 'الحمدلله', fr: 'Alhamdulillah', id: 'Alhamdulillah', ms: 'Alhamdulillah', tr: 'Alhamdulillah', ur: 'الحمد للہ' },
+    allahuakbar: { ar: 'اللهُ أَكْبَر', bn: 'আল্লাহু আকবর', en: 'Allahu Akbar', es: 'Allahu Akbar', fa: 'الله‌اکبر', fr: 'Allahu Akbar', id: 'Allahu Akbar', ms: 'Allahu Akbar', tr: 'Allahu Akbar', ur: 'اللہ اکبر' },
+    lailaha: { ar: 'لَا إِلَهَ إِلَّا اللهُ', bn: 'লা ইলাহা ইল্লাল্লাহ', en: 'La ilaha illallah', es: 'La ilaha illallah', fa: 'لااله‌الاالله', fr: 'La ilaha illallah', id: 'La ilaha illallah', ms: 'La ilaha illallah', tr: 'La ilahe illallah', ur: 'لا الہ الا اللہ' }
   };
   var TARGETS = [33, 99, 500];
 
@@ -95,7 +95,7 @@
     var countEl = document.getElementById('tasbih-count');
     if (countEl) countEl.textContent = state.count;
     var phraseEl = document.getElementById('tasbih-phrase');
-    if (phraseEl) phraseEl.textContent = PHRASES[state.phrase][lang];
+    if (phraseEl) phraseEl.textContent = PHRASES[state.phrase][lang] || PHRASES[state.phrase].en;
     var totalEl = document.getElementById('tasbih-total');
     if (totalEl) totalEl.textContent = state.total;
     var dailyEl = document.getElementById('tasbih-daily');
