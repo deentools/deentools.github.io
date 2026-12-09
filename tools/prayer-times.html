@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نماز کے اوقات | Prayer Times — دین ٹولز | Deen Tools</title>
+<meta name="description" content="اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اور ہجری تاریخ دیکھیں۔ Today's prayer times for your city, plus the Hijri date.">
+<link rel="canonical" href="https://deentools.github.io/tools/prayer-times.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<script src="../assets/prayer-times.js" defer></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"نماز کے اوقات کہاں سے آتے ہیں؟","acceptedAnswer":{"@type":"Answer","text":"نماز کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں، طریقہ 3 (مسلم ورلڈ لیگ) کے مطابق۔"}},
+{"@type":"Question","name":"کیا میں کسی اور شہر کے اوقات دیکھ سکتا ہوں؟","acceptedAnswer":{"@type":"Answer","text":"جی ہاں، شہر اور ملک کا نام لکھیں اور بٹن دبائیں، یا عرض البلد اور طول البلد درج کریں۔"}},
+{"@type":"Question","name":"اگلی نماز کیسے معلوم ہوتی ہے؟","acceptedAnswer":{"@type":"Answer","text":"آنے والی اگلی نماز جدول میں نمایاں (سبز) دکھائی جاتی ہے۔"}},
+{"@type":"Question","name":"اگر شہر نہ ملے تو کیا کریں؟","acceptedAnswer":{"@type":"Answer","text":"شہر کا نام انگریزی میں صحیح ہجے سے لکھیں، یا عرض البلد اور طول البلد والا طریقہ استعمال کریں۔"}}
+]}
+</script>
+<style>
+.next-prayer{background:var(--green-soft);font-weight:700}
+.next-prayer td{color:var(--green)}
+.next-badge{color:var(--ok);font-size:.85rem;font-weight:700}
+</style>
+</head>
+<body>
+<header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><button data-lang="ur" class="active">اردو</button><button data-lang="en">English</button></div></div></header>
+<main>
+<h1 data-i18n="t_prayer">نماز کے اوقات</h1>
+<p data-i18n="pt_intro">اپنے شہر کی آج کی نمازوں کے اوقات اور ہجری تاریخ دیکھیں۔</p>
+
+<div class="card">
+<label for="pt-city" data-i18n="pt_city">شہر</label>
+<input type="text" id="pt-city" value="Johannesburg" data-i18n-ph="pt_city_ph">
+<label for="pt-country" data-i18n="pt_country">ملک</label>
+<input type="text" id="pt-country" value="South Africa" data-i18n-ph="pt_country_ph">
+<div class="btn-row"><button class="btn" id="pt-fetch" data-i18n="pt_get">اوقات دیکھیں</button></div>
+</div>
+
+<div class="card">
+<h3 data-i18n="pt_coords_title">یا عرض البلد / طول البلد سے</h3>
+<label for="pt-lat" data-i18n="pt_lat">عرض البلد (Latitude)</label>
+<input type="number" id="pt-lat" step="any" placeholder="-26.2041">
+<label for="pt-lon" data-i18n="pt_lon">طول البلد (Longitude)</label>
+<input type="number" id="pt-lon" step="any" placeholder="28.0473">
+<div class="btn-row"><button class="btn ghost" id="pt-fetch-coords" data-i18n="pt_get_coords">ان کوآرڈینیٹس کے اوقات دیکھیں</button></div>
+</div>
+
+<p id="pt-loading" class="muted hidden" data-i18n="loading">لوڈ ہو رہا ہے…</p>
+
+<div id="pt-error" class="error hidden">
+<span id="pt-error-msg"></span>
+<div class="btn-row"><button class="btn" id="pt-retry" data-i18n="error_try">دوبارہ کوشش کریں</button></div>
+</div>
+
+<div id="pt-result" class="result hidden">
+<div class="big" id="pt-place"></div>
+<p><strong data-i18n="pt_hijri">ہجری تاریخ</strong>: <span id="pt-hijri"></span></p>
+<table>
+<thead><tr><th data-i18n="pt_prayer">نماز</th><th data-i18n="pt_time">وقت</th></tr></thead>
+<tbody id="pt-rows"></tbody>
+</table>
+<p class="muted" data-i18n="pt_next_note">سبز رنگ والی نماز اگلی نماز ہے۔</p>
+</div>
+
+<h2 data-i18n="how_to_use">استعمال کا طریقہ</h2>
+<div class="card">
+<p data-i18n="pt_how1">1۔ اپنا شہر اور ملک لکھیں اور "اوقات دیکھیں" دبائیں۔</p>
+<p data-i18n="pt_how2">2۔ آج کی تمام نمازوں کے اوقات اور ہجری تاریخ نیچے نظر آئیں گے؛ اگلی نماز سبز رنگ میں نمایاں ہوگی۔</p>
+<p data-i18n="pt_how3">3۔ اگر شہر نہ ملے تو عرض البلد اور طول البلد درج کر کے دوسرا طریقہ استعمال کریں۔</p>
+</div>
+
+<h2 data-i18n="faq">اکثر پوچھے گئے سوالات</h2>
+<div class="card faq">
+<details><summary data-i18n="pt_faq1q">نماز کے اوقات کہاں سے آتے ہیں؟</summary><p data-i18n="pt_faq1a">نماز کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں، طریقہ 3 (مسلم ورلڈ لیگ) کے مطابق۔</p></details>
+<details><summary data-i18n="pt_faq2q">کیا میں کسی اور شہر کے اوقات دیکھ سکتا ہوں؟</summary><p data-i18n="pt_faq2a">جی ہاں، شہر اور ملک کا نام لکھیں اور بٹن دبائیں، یا عرض البلد اور طول البلد درج کریں۔</p></details>
+<details><summary data-i18n="pt_faq3q">اگلی نماز کیسے معلوم ہوتی ہے؟</summary><p data-i18n="pt_faq3a">آنے والی اگلی نماز جدول میں نمایاں (سبز) دکھائی جاتی ہے۔</p></details>
+<details><summary data-i18n="pt_faq4q">اگر شہر نہ ملے تو کیا کریں؟</summary><p data-i18n="pt_faq4a">شہر کا نام انگریزی میں صحیح ہجے سے لکھیں، یا عرض البلد اور طول البلد والا طریقہ استعمال کریں۔</p></details>
+</div>
+
+<p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function(){ addI18n({ur:{
+  pt_intro:"اپنے شہر کی آج کی نمازوں کے اوقات اور ہجری تاریخ دیکھیں۔",
+  pt_city:"شہر", pt_city_ph:"مثلاً Johannesburg", pt_country:"ملک", pt_country_ph:"مثلاً South Africa",
+  pt_get:"اوقات دیکھیں",
+  pt_coords_title:"یا عرض البلد / طول البلد سے", pt_lat:"عرض البلد (Latitude)", pt_lon:"طول البلد (Longitude)",
+  pt_get_coords:"ان کوآرڈینیٹس کے اوقات دیکھیں",
+  pt_hijri:"ہجری تاریخ", pt_prayer:"نماز", pt_time:"وقت",
+  pt_next:"اگلی نماز", pt_next_note:"سبز رنگ والی نماز اگلی نماز ہے۔",
+  pt_error:"اوقات نہیں مل سکے۔ شہر کا نام چیک کریں یا انٹرنیٹ کنکشن دیکھیں، پھر دوبارہ کوشش کریں۔",
+  pt_enter_city:"براہ کرم شہر کا نام لکھیں۔", pt_enter_coords:"براہ کرم عرض البلد اور طول البلد دونوں درج کریں۔",
+  p_fajr:"فجر", p_sunrise:"طلوع آفتاب", p_dhuhr:"ظہر", p_asr:"عصر", p_maghrib:"مغرب", p_isha:"عشاء",
+  pt_how1:"1۔ اپنا شہر اور ملک لکھیں اور \"اوقات دیکھیں\" دبائیں۔",
+  pt_how2:"2۔ آج کی تمام نمازوں کے اوقات اور ہجری تاریخ نیچے نظر آئیں گے؛ اگلی نماز سبز رنگ میں نمایاں ہوگی۔",
+  pt_how3:"3۔ اگر شہر نہ ملے تو عرض البلد اور طول البلد درج کر کے دوسرا طریقہ استعمال کریں۔",
+  pt_faq1q:"نماز کے اوقات کہاں سے آتے ہیں؟", pt_faq1a:"نماز کے اوقات مفت Aladhan API سے حاصل کیے جاتے ہیں، طریقہ 3 (مسلم ورلڈ لیگ) کے مطابق۔",
+  pt_faq2q:"کیا میں کسی اور شہر کے اوقات دیکھ سکتا ہوں؟", pt_faq2a:"جی ہاں، شہر اور ملک کا نام لکھیں اور بٹن دبائیں، یا عرض البلد اور طول البلد درج کریں۔",
+  pt_faq3q:"اگلی نماز کیسے معلوم ہوتی ہے؟", pt_faq3a:"آنے والی اگلی نماز جدول میں نمایاں (سبز) دکھائی جاتی ہے۔",
+  pt_faq4q:"اگر شہر نہ ملے تو کیا کریں؟", pt_faq4a:"شہر کا نام انگریزی میں صحیح ہجے سے لکھیں، یا عرض البلد اور طول البلد والا طریقہ استعمال کریں۔"
+},en:{
+  pt_intro:"See today's prayer times for your city, plus the Hijri date.",
+  pt_city:"City", pt_city_ph:"e.g. Johannesburg", pt_country:"Country", pt_country_ph:"e.g. South Africa",
+  pt_get:"Show prayer times",
+  pt_coords_title:"Or by latitude / longitude", pt_lat:"Latitude", pt_lon:"Longitude",
+  pt_get_coords:"Show times for these coordinates",
+  pt_hijri:"Hijri date", pt_prayer:"Prayer", pt_time:"Time",
+  pt_next:"Next prayer", pt_next_note:"The prayer in green is the next prayer.",
+  pt_error:"Could not load prayer times. Check the city name or your internet connection, then try again.",
+  pt_enter_city:"Please enter a city name.", pt_enter_coords:"Please enter both latitude and longitude.",
+  p_fajr:"Fajr", p_sunrise:"Sunrise", p_dhuhr:"Dhuhr", p_asr:"Asr", p_maghrib:"Maghrib", p_isha:"Isha",
+  pt_how1:"1. Enter your city and country, then tap \"Show prayer times\".",
+  pt_how2:"2. Today's prayer times and the Hijri date appear below; the next prayer is highlighted in green.",
+  pt_how3:"3. If the city is not found, use the latitude and longitude method instead.",
+  pt_faq1q:"Where do the prayer times come from?", pt_faq1a:"Prayer times come from the free Aladhan API, using method 3 (Muslim World League).",
+  pt_faq2q:"Can I see times for another city?", pt_faq2a:"Yes — enter the city and country and tap the button, or enter latitude and longitude.",
+  pt_faq3q:"How do I know the next prayer?", pt_faq3a:"The next upcoming prayer is highlighted (in green) in the table.",
+  pt_faq4q:"What if my city is not found?", pt_faq4a:"Type the city name in English with the correct spelling, or use the latitude and longitude method."
+}}); applyLang(localStorage.getItem('deen-lang')||'ur'); });
+</script>
+</body>
+</html>
