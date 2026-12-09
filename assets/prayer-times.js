@@ -34,7 +34,7 @@
     return dd + '-' + mm + '-' + d.getFullYear();
   }
 
-  var lastData = null, lastRequest = null; /* {type:'city'|'coords'} for retry */
+  var lastData = null, lastRequest = null, lastErrorKey = null; /* {type:'city'|'coords'} for retry */
 
   function t(key){
     var lang = 'ur';
@@ -43,10 +43,11 @@
   }
   function show(el, on){ if (el) el.classList.toggle('hidden', !on); }
 
-  function showError(msg){
+  function showError(key){
+    lastErrorKey = key;
     var box = document.getElementById('pt-error');
     var msgEl = document.getElementById('pt-error-msg');
-    if (msgEl) msgEl.textContent = msg;
+    if (msgEl) msgEl.textContent = t(key);
     show(box, true);
     show(document.getElementById('pt-result'), false);
   }
@@ -58,6 +59,7 @@
 
   function render(data){
     lastData = data;
+    lastErrorKey = null;
     var timings = data.timings || {};
     var now = new Date();
     var next = nextPrayer(timings, now.getHours() * 60 + now.getMinutes());
@@ -94,7 +96,7 @@
 
   function handleResponse(json, place){
     if (!json || json.code !== 200 || !json.data || !json.data.timings){
-      showError(t('pt_error'));
+      showError('pt_error');
       return;
     }
     render({ timings: json.data.timings, hijri: json.data.date ? json.data.date.hijri : null, place: place });
@@ -104,7 +106,7 @@
     /* Test hook: if window.__MOCK_TIMINGS__ is set, use it instead of fetch. */
     if (window.__MOCK_TIMINGS__ !== undefined){
       var mock = window.__MOCK_TIMINGS__;
-      if (mock && mock.__error){ showError(t('pt_error')); return Promise.resolve(); }
+      if (mock && mock.__error){ showError('pt_error'); return Promise.resolve(); }
       handleResponse(mock, place);
       return Promise.resolve();
     }
@@ -115,14 +117,14 @@
       handleResponse(json, place);
     }).catch(function(){
       showLoading(false);
-      showError(t('pt_error'));
+      showError('pt_error');
     });
   }
 
   function fetchByCity(){
     var city = document.getElementById('pt-city').value.trim();
     var country = document.getElementById('pt-country').value.trim();
-    if (!city){ showError(t('pt_enter_city')); return; }
+    if (!city){ showError('pt_enter_city'); return; }
     lastRequest = { type: 'city' };
     var url = API + '?city=' + encodeURIComponent(city) + '&country=' + encodeURIComponent(country) + '&method=3';
     fetchTimings(url, city + ', ' + country);
@@ -130,7 +132,7 @@
   function fetchByCoords(){
     var lat = document.getElementById('pt-lat').value.trim();
     var lon = document.getElementById('pt-lon').value.trim();
-    if (lat === '' || lon === ''){ showError(t('pt_enter_coords')); return; }
+    if (lat === '' || lon === ''){ showError('pt_enter_coords'); return; }
     lastRequest = { type: 'coords' };
     var url = 'https://api.aladhan.com/v1/timings/' + todayStr() + '?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&method=3';
     fetchTimings(url, lat + ', ' + lon);
@@ -146,7 +148,7 @@
       if (!lastRequest){ fetchByCity(); return; }
       if (lastRequest.type === 'coords') fetchByCoords(); else fetchByCity();
     });
-    window.onLangChange = function(){ if (lastData) render(lastData); };
+    window.onLangChange = function(){ if (lastData) render(lastData); else if (lastErrorKey) showError(lastErrorKey); };
     fetchByCity(); /* auto-load defaults on open */
   });
 
