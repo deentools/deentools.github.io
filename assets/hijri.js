@@ -1,4 +1,6 @@
-/* Deen Tools — Hijri date converter (Kuwaiti / tabular Islamic calendar). */
+/* Deen Tools — Hijri date converter (Umm al-Qura via the Aladhan API, the
+   same source as Prayer Times; Kuwaiti / tabular Islamic calendar as the
+   offline fallback). */
 (function(){
   'use strict';
 
@@ -61,6 +63,10 @@
     return jdToGregorian(hijriToJD(y, m, d));
   }
 
+  function addDays(g, n){
+    return jdToGregorian(gregorianToJD(g.year, g.month, g.day) + n);
+  }
+
   var MONTHS_UR = ['محرم','صفر','ربیع الاول','ربیع الثانی','جمادی الاولیٰ','جمادی الثانیہ','رجب','شعبان','رمضان','شوال','ذوالقعدہ','ذوالحجہ'];
   var MONTHS_EN = ['Muharram','Safar','Rabi al-Awwal','Rabi al-Thani','Jumada al-Ula','Jumada al-Akhirah','Rajab','Shaban','Ramadan','Shawwal','Dhul-Qadah','Dhul-Hijjah'];
 
@@ -84,18 +90,133 @@
     try { return localStorage.getItem('deen-lang') || 'ur'; } catch(e){ return 'ur'; }
   }
 
-  function showToday(){
+  /* --- Aladhan API (Umm al-Qura calendar, the same source Prayer Times uses) --- */
+
+  var API = 'https://api.aladhan.com/v1';
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function apiDateStr(d, m, y){ return pad2(d) + '-' + pad2(m) + '-' + y; }
+
+  function fetchJSON(url){
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    return fetch(url).then(function(res){ return res.json(); });
+  }
+
+  /* Map an Aladhan English month name (e.g. "Jumādá al-ākhirah",
+     "Dhū al-Qaʿdah") to its number, so display keeps using MONTHS_EN. */
+  var API_MONTHS = {
+    'muharram': 1, 'safar': 2,
+    'rabi al awwal': 3, 'rabi al thani': 4,
+    'jumada al ula': 5, 'jumada al akhirah': 6,
+    'rajab': 7, 'shaban': 8, 'ramadan': 9, 'shawwal': 10,
+    'dhu al qadah': 11, 'dhul qadah': 11,
+    'dhu al hijjah': 12, 'dhul hijjah': 12
+  };
+
+  function normalizeName(s){
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u02bf'\u2019]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function apiMonthToNumber(name){
+    if (typeof name === 'number') return name;
+    return API_MONTHS[normalizeName(name)] || 0;
+  }
+
+  function parseHijriData(h){
+    if (!h) return null;
+    var month = (h.month && typeof h.month.number === 'number')
+      ? h.month.number : apiMonthToNumber(h.month && h.month.en);
+    var day = parseInt(h.day, 10);
+    var year = parseInt(h.year, 10);
+    if (!month || !day || !year) return null;
+    return { year: year, month: month, day: day };
+  }
+
+  function parseGregorianData(g){
+    if (!g) return null;
+    var month = (g.month && typeof g.month.number === 'number') ? g.month.number : 0;
+    var day = parseInt(g.day, 10);
+    var year = parseInt(g.year, 10);
+    if (!month || !day || !year) return null;
+    return { year: year, month: month, day: day };
+  }
+
+  function sameHijri(a, b){
+    return !!(a && b && a.year === b.year && a.month === b.month && a.day === b.day);
+  }
+
+  /* Gregorian -> Hijri via Aladhan gToH (Umm al-Qura). Resolves null on any
+     failure, so the caller can keep the tabular result. */
+  function fetchGToH(y, m, d){
+    return fetchJSON(API + '/gToH?date=' + apiDateStr(d, m, y)).then(function(json){
+      if (!json || json.code !== 200 || !json.data) return null;
+      return parseHijriData(json.data.hijri);
+    }).catch(function(){ return null; });
+  }
+
+  /* Hijri -> Gregorian via Aladhan hToG, verified against gToH.
+     hToG does not always invert gToH (verified live 9 Dec 2026: it returns
+     10 Dec 2026 for 29 Jumada al-Akhirah 1448, while gToH says that date is
+     9 Dec 2026), so the candidate is checked with gToH — the same source
+     Prayer Times uses — and corrected by a day or two when needed. If no
+     nearby date matches (e.g. a day that does not exist in that Hijri
+     month), the hToG answer is kept. Resolves null on any failure. */
+  function fetchHToG(y, m, d){
+    var target = { year: y, month: m, day: d };
+    return fetchJSON(API + '/hToG?date=' + apiDateStr(d, m, y)).then(function(json){
+      if (!json || json.code !== 200 || !json.data) return null;
+      return parseGregorianData(json.data.gregorian);
+    }).then(function(candidate){
+      if (!candidate) return null;
+      return fetchGToH(candidate.year, candidate.month, candidate.day).then(function(check){
+        if (sameHijri(check, target)) return candidate;
+        var offsets = [-1, 1, -2, 2];
+        return Promise.all(offsets.map(function(off){
+          var g = addDays(candidate, off);
+          return fetchGToH(g.year, g.month, g.day).then(function(h){
+            return sameHijri(h, target) ? g : null;
+          });
+        })).then(function(results){
+          for (var i = 0; i < results.length; i++){ if (results[i]) return results[i]; }
+          return candidate;
+        });
+      });
+    }).catch(function(){ return null; });
+  }
+
+  /* --- Page --- */
+
+  var todayCache = { greg: null, tabular: null, api: null };
+
+  function renderToday(){
     var el = document.getElementById('today-hijri');
-    if (!el) return;
-    var now = new Date();
-    var h = gregorianToHijri(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    if (!el || !todayCache.greg) return;
     var lang = currentLang();
-    el.textContent = formatHijri(h, lang) + '  •  ' + formatGregorian({year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate()}, lang);
+    var h = todayCache.api || todayCache.tabular;
+    el.textContent = formatHijri(h, lang) + '  •  ' + formatGregorian(todayCache.greg, lang);
+  }
+
+  function showToday(){
+    var now = new Date();
+    var g = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+    todayCache.greg = g;
+    todayCache.tabular = gregorianToHijri(g.year, g.month, g.day);
+    todayCache.api = null;
+    renderToday();
+    fetchGToH(g.year, g.month, g.day).then(function(h){
+      if (h && todayCache.greg.year === g.year && todayCache.greg.month === g.month && todayCache.greg.day === g.day){
+        todayCache.api = h;
+        renderToday();
+      }
+    });
   }
 
   function init(){
     showToday();
-    window.onLangChange = function(){ showToday(); };
+    window.onLangChange = function(){ renderToday(); };
 
     var gBtn = document.getElementById('convert-g2h');
     if (gBtn) gBtn.addEventListener('click', function(){
@@ -105,11 +226,14 @@
       if (err) err.classList.add('hidden');
       if (!inp || !inp.value){ if (err){ err.classList.remove('hidden'); } return; }
       var parts = inp.value.split('-');
-      var h = gregorianToHijri(parseInt(parts[0], 10), parseInt(parts[1], 10), parseInt(parts[2], 10));
-      var lang = currentLang();
-      if (out) out.innerHTML = '<div class="big">' + formatHijri(h, lang) + '</div>';
+      var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+      var h = gregorianToHijri(y, m, d);
+      if (out) out.innerHTML = '<div class="big">' + formatHijri(h, currentLang()) + '</div>';
       var wrap = document.getElementById('g2h-result-wrap');
       if (wrap) wrap.classList.remove('hidden');
+      fetchGToH(y, m, d).then(function(apiH){
+        if (apiH && out) out.innerHTML = '<div class="big">' + formatHijri(apiH, currentLang()) + '</div>';
+      });
     });
 
     var hBtn = document.getElementById('convert-h2g');
@@ -125,10 +249,12 @@
         return;
       }
       var g = hijriToGregorian(y, m, d);
-      var lang = currentLang();
-      if (out) out.innerHTML = '<div class="big">' + formatGregorian(g, lang) + '</div>';
+      if (out) out.innerHTML = '<div class="big">' + formatGregorian(g, currentLang()) + '</div>';
       var wrap = document.getElementById('h2g-result-wrap');
       if (wrap) wrap.classList.remove('hidden');
+      fetchHToG(y, m, d).then(function(apiG){
+        if (apiG && out) out.innerHTML = '<div class="big">' + formatGregorian(apiG, currentLang()) + '</div>';
+      });
     });
   }
 
@@ -147,6 +273,10 @@
     hijriToJD: hijriToJD,
     jdToHijri: jdToHijri,
     hijriMonthName: hijriMonthName,
-    formatHijri: formatHijri
+    formatHijri: formatHijri,
+    fetchGToH: fetchGToH,
+    fetchHToG: fetchHToG,
+    apiMonthToNumber: apiMonthToNumber,
+    addDays: addDays
   };
 })();
