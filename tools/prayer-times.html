@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نماز کے اوقات | Prayer Times — دین ٹولز | Deen Tools</title>
-<meta name="description" content="اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اور ہجری تاریخ دیکھیں۔ Today's prayer times for your city, plus the Hijri date.">
+<meta name="description" content="اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اگلی نماز اور ہجری تاریخ دیکھیں۔ Today's prayer times for your city: Fajr, Dhuhr, Asr, Maghrib and Isha, the next prayer highlighted, plus the Hijri date.">
 <link rel="canonical" href="https://deentools.github.io/tools/prayer-times.html">
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#073f2c">
@@ -25,6 +25,20 @@
 .next-prayer td{color:var(--green)}
 .next-badge{color:var(--ok);font-size:.85rem;font-weight:700}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deen Tools">
+<meta property="og:title" content="نماز کے اوقات | Prayer Times — دین ٹولز | Deen Tools">
+<meta property="og:description" content="اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اگلی نماز اور ہجری تاریخ دیکھیں۔ Today&#x27;s prayer times for your city: Fajr, Dhuhr, Asr, Maghrib and Isha, the next prayer highlighted, plus the Hijri date.">
+<meta property="og:url" content="https://deentools.github.io/tools/prayer-times.html">
+<meta property="og:image" content="https://deentools.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="نماز کے اوقات | Prayer Times — دین ٹولز | Deen Tools">
+<meta name="twitter:description" content="اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اگلی نماز اور ہجری تاریخ دیکھیں۔ Today&#x27;s prayer times for your city: Fajr, Dhuhr, Asr, Maghrib and Isha, the next prayer highlighted, plus the Hijri date.">
+<meta name="twitter:image" content="https://deentools.github.io/icon-512.png">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Deen Tools", "description": "اپنے شہر کی آج کی نمازوں کے اوقات — فجر، ظہر، عصر، مغرب، عشاء — اگلی نماز اور ہجری تاریخ دیکھیں۔ Today's prayer times for your city: Fajr, Dhuhr, Asr, Maghrib and Isha, the next prayer highlighted, plus the Hijri date.", "url": "https://deentools.github.io/tools/prayer-times.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Deen Tools", "url": "https://deentools.github.io/tools/"}}
+</script>
 </head>
 <body>
 <header class="site"><div class="row"><a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a><div class="lang-toggle"><select id="lang-select" aria-label="Language"><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="en">English</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fa">فارسی</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur" selected>اردو</option></select></div></div></header>
@@ -82,8 +96,16 @@
 </div>
 
 <p><a href="../index.html" data-i18n="back_home">← ہوم پیج پر واپس جائیں</a></p>
+
+<section class="guide" dir="ltr" lang="en">
+<h2>ABOUT PRAYER TIMES</h2>
+<p>This page shows today's Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha times for the city you enter, together with the Hijri date, and highlights the next prayer. Times come from the free Aladhan API using calculation method 3 (Muslim World League), as stated in the FAQ below. Different mosques may follow a different calculation method or local timetable, so a difference of a few minutes from your masjid is normal.</p>
+<p>Enter your city and country, or use latitude and longitude if the city is not found. Always confirm Ramadan start, Eid and Jumu'ah arrangements with your local masjid, because those depend on local announcements as well as calculated times.</p>
+<p class="note"><strong>EXAMPLE:</strong> Example: enter “Lahore” and “Pakistan” to see today's six times; the next upcoming prayer is highlighted in green.</p>
+<p class="related"><strong>RELATED TOOLS:</strong> <a href="qibla.html">Qibla Finder</a> · <a href="rakats-guide.html">Rakats Guide</a> · <a href="daily-duas.html">Daily Duas</a> · <a href="hijri.html">Hijri Converter</a> · <a href="https://thequranreader.github.io/">Quran Reader — read &amp; listen</a></p>
+</section>
 </main>
-<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a></footer>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a> · <a href="../privacy.html">Privacy</a> · <a href="https://thequranreader.github.io/">Quran Reader</a></footer>
 <script>
 document.addEventListener('DOMContentLoaded', function(){ addI18n({
  "ar": {
@@ -458,5 +480,6 @@ document.addEventListener('DOMContentLoaded', function(){ addI18n({
  }
 }); applyLang(localStorage.getItem('deen-lang')||'ur'); });
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script>
 </body>
 </html>
