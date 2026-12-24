@@ -61,3 +61,20 @@ footer.site a{color:var(--green2)}
 .chip{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:20px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:.95rem}
 .chip.active{background:var(--green);color:#fff;font-weight:700}
 @media(max-width:390px){h1{font-size:1.3rem}main{padding:12px 12px 32px}}
+
+/* guide section + accessibility (24 Dec 2026) */
+.guide{margin-top:8px}.guide p{line-height:1.8}.related a{font-weight:600}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.btn,.chip,.lang-toggle select{min-height:44px}.faq summary{min-height:44px;padding:8px 0}
+.tool-card:focus-visible{outline:3px solid var(--gold)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.search-row input{flex:1;min-width:200px}
+.name-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+@media(min-width:640px){.name-grid{grid-template-columns:1fr 1fr}}
+.name-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.name-card .ar{font-size:1.7rem;color:var(--green);font-weight:700;line-height:1.6}
+.name-card .num{color:var(--muted);font-size:.85rem}
+.check-item{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.check-item input{width:22px;height:22px;margin-top:4px;flex:none}
+.dua-ar{font-size:1.45rem;line-height:2;color:var(--green);font-weight:600}
+.progress-outer{background:#e7f2ec;border-radius:20px;height:16px;overflow:hidden}.progress-inner{background:var(--gold);height:100%;width:0%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
