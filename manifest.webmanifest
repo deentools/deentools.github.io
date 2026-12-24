@@ -1,1 +1,68 @@
-{"background_color":"#073f2c","description":"Free Islamic tools — prayer times, qibla, Hijri converter, zakat, tasbih, Ramadan countdown, inheritance.","dir":"rtl","display":"standalone","icons":[{"sizes":"192x192","src":"icon-192.png","type":"image/png"},{"purpose":"any maskable","sizes":"512x512","src":"icon-512.png","type":"image/png"}],"lang":"ur","name":"Deen Tools","scope":".","short_name":"Deen Tools","start_url":".","theme_color":"#073f2c"}
+{
+  "background_color": "#073f2c",
+  "description": "13 free Islamic tools — prayer times, qibla, Hijri converter, zakat, tasbih, Ramadan, inheritance, 99 Names of Allah, fidyah, daily duas, rakats guide, Hajj & Umrah checklist, baby names.",
+  "dir": "rtl",
+  "display": "standalone",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any maskable",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "ur",
+  "name": "Deen Tools",
+  "scope": ".",
+  "short_name": "Deen Tools",
+  "start_url": ".",
+  "theme_color": "#073f2c",
+  "id": ".",
+  "shortcuts": [
+    {
+      "name": "Prayer Times",
+      "url": "tools/prayer-times.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Qibla Finder",
+      "url": "tools/qibla.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "99 Names of Allah",
+      "url": "tools/names-of-allah.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Daily Duas",
+      "url": "tools/daily-duas.html",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
