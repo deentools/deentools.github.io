@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فدیہ و کفارہ کیلکولیٹر | Fidyah &amp; Kaffarah Calculator — Deen Tools</title>
+<meta name="description" content="چھوٹے روزوں کا فدیہ اور قسم یا روزہ توڑنے کے کفارے کا تخمینہ ایک وقت کے کھانے کی قیمت سے لگائیں۔ Estimate fidyah for missed fasts and kaffarah for a broken oath or fast from the local cost of one meal.">
+<link rel="canonical" href="https://deentools.github.io/tools/fidyah-kaffarah.html">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#073f2c">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/i18n.js" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deen Tools">
+<meta property="og:title" content="فدیہ و کفارہ کیلکولیٹر | Fidyah &amp; Kaffarah Calculator — Deen Tools">
+<meta property="og:description" content="چھوٹے روزوں کا فدیہ اور قسم یا روزہ توڑنے کے کفارے کا تخمینہ ایک وقت کے کھانے کی قیمت سے لگائیں۔ Estimate fidyah for missed fasts and kaffarah for a broken oath or fast from the local cost of one meal.">
+<meta property="og:url" content="https://deentools.github.io/tools/fidyah-kaffarah.html">
+<meta property="og:image" content="https://deentools.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="فدیہ و کفارہ کیلکولیٹر | Fidyah &amp; Kaffarah Calculator — Deen Tools">
+<meta name="twitter:description" content="چھوٹے روزوں کا فدیہ اور قسم یا روزہ توڑنے کے کفارے کا تخمینہ ایک وقت کے کھانے کی قیمت سے لگائیں۔ Estimate fidyah for missed fasts and kaffarah for a broken oath or fast from the local cost of one meal.">
+<meta name="twitter:image" content="https://deentools.github.io/icon-512.png">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "فدیہ و کفارہ کیلکولیٹر", "description": "چھوٹے روزوں کا فدیہ اور قسم یا روزہ توڑنے کے کفارے کا تخمینہ ایک وقت کے کھانے کی قیمت سے لگائیں۔ Estimate fidyah for missed fasts and kaffarah for a broken oath or fast from the local cost of one meal.", "url": "https://deentools.github.io/tools/fidyah-kaffarah.html", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Deen Tools", "url": "https://deentools.github.io/tools/"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who pays fidyah instead of making up fasts?", "acceptedAnswer": {"@type": "Answer", "text": "Fidyah is for a person who cannot fast and is not expected to become able, such as long-term illness or old age (Quran 2:184). If you can make up the fasts later, do qada first."}}, {"@type": "Question", "name": "How much is fidyah for one fast?", "acceptedAnswer": {"@type": "Answer", "text": "Commonly the cost of feeding one poor person one meal, at your local rate. Enter your local meal cost above; confirm the rate locally."}}, {"@type": "Question", "name": "What is kaffarah for a broken oath?", "acceptedAnswer": {"@type": "Answer", "text": "Feeding ten poor people, or clothing them, or freeing a slave; if unable, fasting three days (Quran 5:89)."}}, {"@type": "Question", "name": "Is this calculator a fatwa?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an estimate and guide only. Confirm your personal case with a qualified local scholar."}}]}
+</script>
+</head>
+<body>
+<header class="site"><div class="row">
+<a class="brand" href="../index.html">☪️ <span data-i18n="site_name">دین ٹولز</span></a>
+<div class="lang-toggle"><select id="lang-select" aria-label="Language"><option value="ar">العربية</option><option value="bn">বাংলা</option><option value="en">English</option><option value="fr">Français</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fa">فارسی</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="ur" selected>اردو</option></select></div>
+</div></header>
+<main>
+<p><a href="../index.html" data-i18n="back_home">← واپس ہوم پیج</a></p>
+<h1>فدیہ و کفارہ کیلکولیٹر</h1>
+<p>ایک وقت کے کھانے کی مقامی قیمت درج کریں اور تخمینہ دیکھیں۔ یہ رہنما ہے، فتویٰ نہیں — اپنے مقامی عالم سے تصدیق کریں۔</p>
+<div class="card">
+<label for="f-days">چھوٹے ہوئے روزے (فدیہ) · Missed fasts (fidyah)</label><input type="number" id="f-days" min="0" value="30">
+<label for="f-meal">ایک وقت کے کھانے کی قیمت · Cost of one meal (your currency)</label><input type="number" id="f-meal" min="0" value="300">
+<label for="f-type">کفارے کی قسم · Kaffarah type</label>
+<select id="f-type"><option value="0">کوئی نہیں · None</option><option value="10">قسم توڑنا — 10 مسکینوں کو کھانا · Broken oath — feed 10 poor people</option><option value="60">رمضان کا روزہ جان بوجھ کر توڑنا / ظہار — 60 مسکین · Deliberately broken Ramadan fast / zihar — feed 60 poor people</option></select>
+<div class="btn-row"><button class="btn" id="f-calc" type="button">حساب کریں · CALCULATE</button></div>
+<div class="result hidden" id="f-result" aria-live="polite"></div>
+</div>
+<section class="guide" dir="ltr" lang="en">
+<h2>ABOUT FIDYAH AND KAFFARAH</h2>
+<p>Fidyah is feeding a poor person for each fast missed by someone who cannot fast and is not expected to be able to make the fasts up, such as a person with a long-term illness or old age. The basis is Quran 2:184: “and upon those who are able [to fast, but with hardship] — a ransom [as substitute] of feeding a poor person [each day].” If you are able to make up missed fasts later (qada), that is the first duty; fidyah is for those genuinely unable.</p>
+<p>Kaffarah is an expiation. For a broken oath, Quran 5:89 sets feeding ten poor people, or clothing them, or freeing a slave; whoever cannot do these fasts three days. For deliberately breaking a Ramadan fast, the well-known hadith (Sahih al-Bukhari 1936; Sahih Muslim 1111) mentions freeing a slave, fasting two consecutive months, or feeding sixty poor people, and scholars differ on details and order. This calculator only estimates the feeding cost: days or people multiplied by your local cost of one meal. Meal costs and rulings vary by place and school of thought, so confirm your case and the local fidyah rate with a qualified local scholar before paying.</p>
+<p class="note"><strong>WORKED EXAMPLE:</strong> 30 missed fasts at 300 per meal = 30 × 300 = 9,000 fidyah. A broken oath at the same meal cost = 10 × 300 = 3,000.</p>
+<p class="related"><strong>RELATED TOOLS:</strong> <a href="ramadan.html">Ramadan Countdown</a> · <a href="zakat.html">Zakat Calculator</a> · <a href="hijri.html">Hijri Converter</a> · <a href="https://thequranreader.github.io/">Quran Reader — read &amp; listen</a></p>
+</section>
+<h2 dir="ltr" lang="en">FREQUENTLY ASKED QUESTIONS</h2>
+<div class="faq" dir="ltr" lang="en">
+<details><summary>Who pays fidyah instead of making up fasts?</summary><p>Fidyah is for a person who cannot fast and is not expected to become able, such as long-term illness or old age (Quran 2:184). If you can make up the fasts later, do qada first.</p></details>
+<details><summary>How much is fidyah for one fast?</summary><p>Commonly the cost of feeding one poor person one meal, at your local rate. Enter your local meal cost above; confirm the rate locally.</p></details>
+<details><summary>What is kaffarah for a broken oath?</summary><p>Feeding ten poor people, or clothing them, or freeing a slave; if unable, fasting three days (Quran 5:89).</p></details>
+<details><summary>Is this calculator a fatwa?</summary><p>No. It is an estimate and guide only. Confirm your personal case with a qualified local scholar.</p></details>
+</div>
+</main>
+<footer class="site"><span data-i18n="contact">رابطہ</span>: <a href="mailto:mzbutt129@gmail.com">mzbutt129@gmail.com</a> · <a href="../privacy.html">Privacy</a> · <a href="https://thequranreader.github.io/">Quran Reader</a></footer>
+<script>
+(function(){function calc(days,meal,people){days=Math.max(0,+days||0);meal=Math.max(0,+meal||0);people=Math.max(0,+people||0);return{fidyah:days*meal,kaffarah:people*meal,total:(days+people)*meal};}
+document.getElementById('f-calc').addEventListener('click',function(){var r=calc(document.getElementById('f-days').value,document.getElementById('f-meal').value,document.getElementById('f-type').value);var out=document.getElementById('f-result');out.innerHTML='<p dir="ltr" lang="en">FIDYAH: <strong>'+r.fidyah.toLocaleString()+'</strong><br>KAFFARAH (feeding estimate): <strong>'+r.kaffarah.toLocaleString()+'</strong></p><p class="big" dir="ltr" lang="en">TOTAL ESTIMATE: '+r.total.toLocaleString()+'</p><p class="muted">یہ تخمینہ ہے — مقامی عالم سے تصدیق کریں۔ Estimate only — confirm locally.</p>';out.classList.remove('hidden');});
+window.__TEST__=window.__TEST__||{};window.__TEST__.fidyah={calc:calc};})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("../sw.js").catch(function(){});});}</script>
+</body>
+</html>
